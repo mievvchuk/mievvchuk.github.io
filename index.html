@@ -418,7 +418,9 @@ document.addEventListener('keydown', e => {
 
 // ---------- 3D-об'єкт ----------
 const canvas = document.getElementById('scene');
-if (window.THREE) {
+// Без WebGL (старий пристрій чи вимкнене прискорення) просто ховаємо блок
+const hasWebGL = !!document.createElement('canvas').getContext('webgl');
+if (window.THREE && hasWebGL) {
   const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
   renderer.setPixelRatio(Math.min(devicePixelRatio,2));
   const scene = new THREE.Scene();
