@@ -209,7 +209,7 @@ main section { padding: 120px clamp(20px, 7vw, 112px); }
   .header nav a { padding: 12px 0; font-size: 17px; }
   .header.scrolled nav, .header nav.open { backdrop-filter: none; }
   .stack-grid { grid-template-columns: minmax(0, 1fr); }
-  .tech-card { order: -1; top: 72px; z-index: 5; min-height: 0; padding: 24px; }
+  .tech-card { order: -1; position: static; min-height: 0; padding: 24px; }
   .tech-badge { width: 60px; height: 60px; margin-bottom: 16px; }
   .tech-card h3 { font-size: 28px; }
   .row { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; }
