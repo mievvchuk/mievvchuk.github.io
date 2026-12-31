@@ -8,7 +8,7 @@ import styles from './Stage.module.css';
 const RoomCanvas = lazy(() => import('@/scenes/ComputerRoom/RoomCanvas'));
 
 /** Центр екрана на резервних рендерах у частках ширини та висоти. Значення друкує scripts/assets/capture.mjs. */
-const FOCUS = { landscape: [0.5, 0.44], portrait: [0.5, 0.44] } as const;
+const FOCUS = { landscape: [0.49, 0.391], portrait: [0.5, 0.458] } as const;
 
 type Mode = 'waiting' | 'webgl' | 'poster';
 

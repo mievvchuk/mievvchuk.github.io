@@ -145,7 +145,7 @@ export function Room({ shadowSize, onReady }: { shadowSize: number; onReady: () 
           normalScale={[0.45, 0.45]}
           aoMap={textures.deskAo}
           aoMapIntensity={1}
-          color="#cdc6a6"
+          color="#bcc4ae"
         />
       </mesh>
       <mesh {...place('bulb')}>
@@ -169,8 +169,8 @@ export function Room({ shadowSize, onReady }: { shadowSize: number; onReady: () 
         decay={2}
         castShadow
         shadow-mapSize={[shadowSize, shadowSize]}
-        shadow-bias={-0.0006}
-        shadow-normalBias={0.02}
+        shadow-bias={-0.0012}
+        shadow-normalBias={0.035}
         shadow-radius={5}
         shadow-camera-near={0.5}
         shadow-camera-far={16}
