@@ -1,4 +1,4 @@
-import { test as base, expect, type Page } from '@playwright/test';
+import { test as base, expect, type Locator, type Page } from '@playwright/test';
 
 /** Кожен тест додатково перевіряє, що сторінка не мала помилок у консолі. */
 export const test = base.extend<{ cleanConsole: void }>({
@@ -18,6 +18,12 @@ export { expect };
 
 export const windowOf = (page: Page, title: string) => page.getByRole('dialog', { name: title, exact: true });
 export const shortcut = (page: Page, title: string) => page.getByRole('navigation', { name: 'Ярлики робочого столу' }).getByRole('button', { name: title });
+
+/** Розмір і положення вікна після анімації відкриття. */
+export async function settledBox(win: Locator) {
+  await expect.poll(() => win.evaluate((node) => new DOMMatrix(getComputedStyle(node).transform).isIdentity)).toBe(true);
+  return (await win.boundingBox())!;
+}
 
 export async function enterDesktop(page: Page) {
   await page.goto('/');

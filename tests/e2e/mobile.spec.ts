@@ -1,4 +1,4 @@
-import { enterDesktop, expect, noSidewaysScroll, shortcut, test, windowOf } from './helpers';
+import { enterDesktop, expect, noSidewaysScroll, settledBox, shortcut, test, windowOf } from './helpers';
 
 test('вікна займають екран і відкриваються одним дотиком', async ({ page }) => {
   await enterDesktop(page);
@@ -9,7 +9,7 @@ test('вікна займають екран і відкриваються од�
     const win = windowOf(page, title);
     await expect(win).toBeVisible();
     await expect(win.getByText('Відкриваємо…', { exact: true })).toHaveCount(0);
-    const box = (await win.boundingBox())!;
+    const box = await settledBox(win);
     expect(box.width).toBe(width);
     expect(box.height).toBeGreaterThan(height * 0.85);
     expect(await noSidewaysScroll(page)).toBe(true);

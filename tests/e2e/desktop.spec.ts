@@ -1,4 +1,4 @@
-import { enterDesktop, expect, shortcut, test, windowOf } from './helpers';
+import { enterDesktop, expect, settledBox, shortcut, test, windowOf } from './helpers';
 
 const startMenu = 'Меню «Пуск»';
 
@@ -7,7 +7,7 @@ test('вікно можна відкрити, перетягнути, зміни
   await shortcut(page, 'Мої проєкти').dblclick();
   const win = windowOf(page, 'Мої проєкти');
   await expect(win).toBeVisible();
-  const before = (await win.boundingBox())!;
+  const before = await settledBox(win);
 
   await page.mouse.move(before.x + 200, before.y + 12);
   await page.mouse.down();
