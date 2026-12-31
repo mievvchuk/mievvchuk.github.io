@@ -40,13 +40,13 @@ export default function Minesweeper({ windowId }: AppProps) {
 
   // Вікно фіксованого розміру підлаштовується під поле.
   useLayoutEffect(() => {
-    const { windows, area, control } = useDesktop.getState();
+    const { windows, area } = useDesktop.getState();
     const win = windows.find((item) => item.id === windowId);
     const frame = root.current?.closest('section');
     if (!win || !frame || !root.current) return;
     const w = root.current.scrollWidth + 6;
     const h = root.current.scrollHeight + frame.querySelector('header')!.offsetHeight + 3;
-    useDesktop.setState({ control, windows: windows.map((item) => (item.id === windowId ? { ...item, ...clampRect({ ...win, w, h }, area) } : item)) });
+    useDesktop.setState({ windows: windows.map((item) => (item.id === windowId ? { ...item, ...clampRect({ ...win, w, h }, area) } : item)) });
   }, [level, windowId]);
 
   const restart = (next: Level) => {

@@ -7,8 +7,8 @@ import { launch } from './browser.mjs';
 const url = process.env.CAPTURE_URL ?? 'http://localhost:5180/';
 const HIDE_UI = 'body *:not(canvas):not(:has(canvas)) { visibility: hidden !important } canvas { visibility: visible !important }';
 const jobs = [
-  { size: [1280, 720], scale: 1.5, blank: 'textures/room', bios: 'textures/room-bios', focus: 'landscape' },
-  { size: [390, 844], scale: 2, blank: 'textures/room-portrait', bios: 'textures/room-portrait-bios', focus: 'portrait' },
+  { size: [1280, 720], scale: 1.5, blank: 'textures/monitor', bios: 'textures/monitor-bios', focus: 'landscape' },
+  { size: [390, 844], scale: 2, blank: 'textures/monitor-portrait', bios: 'textures/monitor-portrait-bios', focus: 'portrait' },
   { size: [1200, 630], scale: 1, og: 'og.jpg' },
 ];
 

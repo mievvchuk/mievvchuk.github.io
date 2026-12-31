@@ -62,16 +62,16 @@ export function Window({ win }: { win: WindowState }) {
   const frame = useWindowMotion(id, minimized);
   const active = useDesktop((state) => state.activeId === id);
   const compact = useDesktop((state) => state.compact);
-  const manual = useDesktop((state) => state.control === 'manual');
+  const touched = useDesktop((state) => state.touched);
   const { focus, close, minimize, toggleMaximize, setRect } = useDesktop.getState();
   const title = windowTitle(app, param);
   const filled = maximized || (compact && !meta.fixed);
   const movable = !filled && !compact;
 
-  // Після ручного відкриття фокус переходить у вікно; під час туру він лишається на місці.
+  // Після ручного відкриття фокус переходить у вікно; після першого входу він лишається на місці.
   useEffect(() => {
-    if (active && manual && !minimized && !frame.current?.contains(document.activeElement)) frame.current?.focus({ preventScroll: true });
-  }, [active, manual, minimized, frame]);
+    if (active && touched && !minimized && !frame.current?.contains(document.activeElement)) frame.current?.focus({ preventScroll: true });
+  }, [active, touched, minimized, frame]);
 
   /** Веде вказівник до відпускання. Геометрію пише напряму в DOM, а в стор кладе лише підсумок. */
   const track = (event: PointerEvent<HTMLElement>, next: (dx: number, dy: number) => Rect) => {

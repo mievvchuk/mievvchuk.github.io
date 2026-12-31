@@ -49,6 +49,18 @@ const icons = {
     defs: lin('case', '#f7f4e8', '#b9b193', 1, 1) + lin('sky', '#4f93ea', '#bfe0ff'),
     body: `${shadow}<path d="M17 35h14l3 7H14z" fill="#cfc7a8" stroke="#776f52"/><rect x="4" y="5" width="40" height="31" rx="3" fill="url(#case)" stroke="#776f52"/><rect x="8" y="9" width="32" height="22" fill="url(#sky)" stroke="#4a4636"/><path d="M8.500 25c8-6 15-5 21-1 4 2 8 2 10 0v6.500h-31z" fill="#5fae3a"/><ellipse cx="17" cy="14" rx="5" ry="1.800" fill="#fff" opacity=".9"/><circle cx="38" cy="33.500" r="1.200" fill="#5cd64a"/>`,
   },
+  computer: {
+    defs: lin('case', '#f7f4e8', '#b9b193', 1, 1) + lin('sky', '#2f6fe0', '#9cc8ff'),
+    body: `${shadow}<rect x="29" y="5" width="15" height="37" rx="2" fill="url(#case)" stroke="#776f52"/><path d="M32 10h9M32 14h9" stroke="#776f52" stroke-width="1.500"/><circle cx="36.500" cy="33" r="2" fill="#5fc14a" stroke="#3b6b2e" stroke-width=".7"/><path d="M12 34h12l3 7H9z" fill="#cfc7a8" stroke="#776f52"/><rect x="3" y="9" width="30" height="25" rx="3" fill="url(#case)" stroke="#776f52"/><rect x="6.500" y="12.500" width="23" height="17" fill="url(#sky)" stroke="#4a4636"/><path d="M7 13h22l-22 13z" fill="#fff" opacity=".28"/>`,
+  },
+  drive: {
+    defs: lin('dr', '#f4f5f7', '#9ea6b2') + lin('drf', '#d9dde3', '#8b94a1'),
+    body: `${shadow}<path d="M9 18h30l5 11H4z" fill="url(#dr)" stroke="#5c6470"/><path d="M4 29h40v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="url(#drf)" stroke="#5c6470"/><path d="M8 34.500h17" stroke="#5c6470" stroke-width="2"/><circle cx="38" cy="34.500" r="2" fill="#58d04a" stroke="#2c6b24" stroke-width=".7"/><path d="M12 20h24l2 5H10z" fill="#fff" opacity=".5"/>`,
+  },
+  desktop: {
+    defs: lin('dk', '#7fb4ff', '#1f5fd0'),
+    body: `${shadow}<rect x="4" y="9" width="40" height="28" rx="3" fill="url(#dk)" stroke="#12367d"/><rect x="4" y="30" width="40" height="7" fill="#2a57c0" stroke="#12367d"/><rect x="4" y="30" width="11" height="7" fill="#3f9a3f" stroke="#12367d"/><path d="M34 13l-9 9 3 .5-2 5 3-1 2-4.500 2.500 2z" fill="#fff" stroke="#12367d" stroke-width=".8"/>`,
+  },
   bin: {
     defs: lin('bin', '#eef6fc', '#8fb0cc', 1, 0) + lin('arrow', '#8fe06b', '#2f8f22'),
     body: `${shadow}<path d="M9 13h30l-4 30c-6 2.500-16 2.500-22 0z" fill="url(#bin)" fill-opacity=".9" stroke="#55738f"/><path d="M15 17l2.500 25M24 18v26M33 17l-2.500 25" stroke="#7f9db6" opacity=".7"/><ellipse cx="24" cy="13" rx="15.500" ry="4.200" fill="#d8e8f3" stroke="#55738f"/><ellipse cx="24" cy="13.500" rx="12.500" ry="2.800" fill="#5d7a94"/><path d="M16 12l5-7 6 3 5-2 2 7z" fill="#fff" stroke="#8aa0b8" stroke-linejoin="round"/><path d="M19 32a6 6 0 0 1 9-5l1.500-2 1.500 6.500-6.500-.5 1.700-2a3.600 3.600 0 0 0-4.200 3zM30 33a6 6 0 0 1-9 4" fill="url(#arrow)" stroke="#1f6a16" stroke-width=".6"/>`,

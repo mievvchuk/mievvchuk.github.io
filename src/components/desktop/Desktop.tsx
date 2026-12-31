@@ -43,7 +43,7 @@ export default function Desktop() {
       <div ref={surface} className={styles.surface} onContextMenu={openMenu}>
         <DesktopIcons key={refresh} />
         {windows.map((win) => (
-          <Window key={win.id} win={win} />
+          <Window key={win.key} win={win} />
         ))}
       </div>
       <Taskbar />

@@ -1,0 +1,57 @@
+.clock > button {
+  min-height: 24px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+.clock > button:hover {
+  background: rgb(255 255 255 / 0.2);
+}
+
+.popup {
+  position: absolute;
+  right: 8px;
+  bottom: calc(100% + 8px);
+  width: 254px;
+  padding: 3px;
+  border: 1px solid #0831d9;
+  border-radius: 6px 6px 0 0;
+  background: var(--luna-face);
+  box-shadow: 3px 4px 10px rgb(0 0 0 / 0.4);
+  color: #000;
+}
+
+.month {
+  padding: 4px 10px 5px;
+  background: linear-gradient(#0997ff, #0053ee 10%, #0066ff 90%, #003dd7);
+  color: #fff;
+  font-weight: 700;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-top: 3px;
+  padding: 6px;
+  border: 1px solid var(--luna-field);
+  background: #fff;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.grid span {
+  padding: 3px 0;
+}
+
+.week {
+  color: #55524a;
+}
+
+.grid [aria-current] {
+  background: var(--luna-select);
+  color: #fff;
+}

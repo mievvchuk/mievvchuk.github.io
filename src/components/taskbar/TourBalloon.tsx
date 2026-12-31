@@ -1,45 +1,46 @@
-import { useEffect, useState } from 'react';
-import { story } from '@/animations/scroll';
-import { tourSteps } from '@/animations/tour';
+import { useEffect, useRef, useState } from 'react';
+import { nextSection } from '@/animations/tour';
 import { Icon } from '@/components/ui/Icon';
+import { apps } from '@/data/apps';
 import { useDesktop } from '@/stores/useDesktop';
 import { useSystem } from '@/stores/useSystem';
 import styles from './TourBalloon.module.css';
 
-/** Підказка з трея: пояснює, що скрол веде екскурсію, і дає повернутися до неї після ручного керування. */
+/** Підказка з трея: веде розділами по черзі. Розділ змінюється лише після натискання «Далі». */
 export function TourBalloon() {
-  const control = useDesktop((state) => state.control);
-  const step = useDesktop((state) => state.tourIndex);
+  const current = useDesktop((state) => state.windows.find((win) => win.id === state.activeId)?.app);
+  const touched = useDesktop((state) => state.touched);
   const ready = useSystem((state) => state.phase === 'desktop');
   const [open, setOpen] = useState(false);
-  const [seen, setSeen] = useState({ tour: false, manual: false });
-  const paused = control === 'manual';
+  const [greeted, setGreeted] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const next = nextSection(current);
 
+  // Хто сам почав відкривати вікна, підказки вже не потребує.
   useEffect(() => {
-    if (!ready || seen[control]) return;
+    if (!ready || greeted || touched) return;
     const show = setTimeout(() => {
       setOpen(true);
-      setSeen((value) => ({ ...value, [control]: true }));
-    }, 900);
+      setGreeted(true);
+    }, 1400);
     return () => clearTimeout(show);
-  }, [ready, control, seen]);
+  }, [ready, greeted, touched]);
 
+  // Кожен новий розділ дає підказці ще трохи часу, далі вона не затуляє вміст.
   useEffect(() => {
     if (!open) return;
-    const hide = setTimeout(() => setOpen(false), 9000);
-    return () => clearTimeout(hide);
-  }, [open, control]);
-
-  const act = () => {
-    setOpen(false);
-    if (paused) {
-      useDesktop.getState().resumeTour();
-      story.toStep(step);
-    } else story.toStep(Math.min(step + 1, tourSteps.length - 1));
-  };
+    const hide = setTimeout(() => setOpen(false), 15_000);
+    // Перше ж натискання деінде прибирає підказку, щоб вона не заважала працювати з вікнами.
+    const outside = (event: PointerEvent) => !root.current?.contains(event.target as Node) && setOpen(false);
+    addEventListener('pointerdown', outside, true);
+    return () => {
+      clearTimeout(hide);
+      removeEventListener('pointerdown', outside, true);
+    };
+  }, [open, current]);
 
   return (
-    <>
+    <div ref={root} className={styles.root}>
       <button type="button" onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-label="Екскурсія портфоліо">
         <Icon name="about" />
       </button>
@@ -50,14 +51,14 @@ export function TourBalloon() {
           </button>
           <p className={styles.title}>
             <Icon name="about" />
-            {paused ? 'Екскурсію призупинено' : `Екскурсія: ${tourSteps[step]?.label}`}
+            Екскурсія портфоліо
           </p>
-          <p>{paused ? 'Тепер вікнами керуєте ви. Скрол їх не змінює.' : 'Гортайте, щоб побачити все по черзі, або відкривайте вікна самі.'}</p>
-          <button type="button" className={styles.action} onClick={act}>
-            {paused ? 'Продовжити екскурсію' : 'Далі'}
+          <p>Читайте у своєму темпі: колесо гортає лише вміст вікна. Коли будете готові, відкрийте наступний розділ.</p>
+          <button type="button" className={styles.action} onClick={() => useDesktop.getState().open(next)}>
+            Далі: {apps[next].title}
           </button>
         </div>
       )}
-    </>
+    </div>
   );
 }

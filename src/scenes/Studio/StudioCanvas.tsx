@@ -1,13 +1,14 @@
+import { NeutralToneMapping } from 'three';
 import { PerformanceMonitor } from '@react-three/drei';
 import { Canvas } from '@react-three/fiber';
 import { Suspense, useCallback, useEffect, useState } from 'react';
 import { CameraRig } from '@/scenes/CameraTransition/CameraRig';
 import { useSystem } from '@/stores/useSystem';
 import { detectQuality } from '@/utils/quality';
-import { Room } from './Room';
+import { Studio } from './Studio';
 
-/** Сцена кімнати. Поки її закриває робочий стіл, рендер повністю зупинено. */
-export default function RoomCanvas({ active }: { active: boolean }) {
+/** Сцена з монітором. Поки її закриває робочий стіл, рендер повністю зупинено. */
+export default function StudioCanvas({ active }: { active: boolean }) {
   const [quality] = useState(detectQuality);
   const [dpr, setDpr] = useState(quality.dpr);
   const setScene = useSystem((state) => state.setScene);
@@ -31,9 +32,9 @@ export default function RoomCanvas({ active }: { active: boolean }) {
       shadows="percentage"
       dpr={dpr}
       frameloop={active && compiled ? 'always' : 'never'}
-      camera={{ fov: 31, near: 0.05, far: 60, position: [1.25, 3.9, 12] }}
-      scene={{ environmentIntensity: 0.75 }}
-      gl={{ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: import.meta.env.MODE === 'capture' }}
+      camera={{ fov: 31, near: 0.05, far: 60, position: [0, 3.2, 13] }}
+      scene={{ environmentIntensity: 0.8 }}
+      gl={{ antialias: true, alpha: true, toneMapping: NeutralToneMapping, powerPreference: 'high-performance', preserveDrawingBuffer: import.meta.env.MODE === 'capture' }}
       onCreated={({ gl }) => {
         gl.domElement.addEventListener('webglcontextlost', () => setScene('unavailable'), { once: true });
       }}
@@ -50,7 +51,7 @@ export default function RoomCanvas({ active }: { active: boolean }) {
       )}
       <CameraRig />
       <Suspense fallback={null}>
-        <Room shadowSize={quality.shadowSize} onReady={ready} />
+        <Studio shadowSize={quality.shadowSize} onReady={ready} />
       </Suspense>
     </Canvas>
   );

@@ -1,0 +1,237 @@
+.explorer {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.toolbar {
+  display: flex;
+  flex: none;
+  gap: 2px;
+  align-items: center;
+  padding: 3px 5px;
+  border-bottom: 1px solid #d8d2bd;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.toolbar :is(a, button) {
+  position: relative;
+  display: flex;
+  flex: none;
+  gap: 7px;
+  align-items: center;
+  min-height: 38px;
+  padding: 2px 10px 2px 6px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: none;
+  color: #000;
+  text-decoration: none;
+}
+
+.toolbar :is(a, button):hover:not(:disabled) {
+  border-color: #c9c5ae;
+  background: linear-gradient(#fdfdfb, #edebe0);
+}
+
+.toolbar :is(a, button):active:not(:disabled) {
+  background: #e0ddcd;
+}
+
+.toolbar button:disabled {
+  color: #8d8a7c;
+}
+
+.up {
+  position: absolute;
+  top: 15px;
+  left: 11px;
+  color: #13780d;
+  stroke-width: 4;
+}
+
+.round span {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 22%, #cff3b8, #57bd3d 42%, #1f8a14 78%, #3fae2a);
+  box-shadow: 0 0 0 1px #2d7d22, 0 1px 2px 1px rgb(0 0 0 / 0.25);
+  color: #fff;
+  filter: none;
+}
+
+.round:disabled span {
+  filter: grayscale(1) brightness(1.25) opacity(0.6);
+}
+
+.address {
+  display: flex;
+  flex: none;
+  gap: 8px;
+  align-items: center;
+  padding: 3px 8px;
+  border-bottom: 1px solid var(--luna-line);
+  color: #55524a;
+}
+
+.address span {
+  display: flex;
+  flex: 1;
+  gap: 6px;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+  padding: 1px 5px 2px;
+  border: 1px solid var(--luna-field);
+  background: #fff;
+  color: #000;
+  white-space: nowrap;
+}
+
+.body {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 226px 1fr;
+  min-height: 0;
+  background: #fff;
+}
+
+.pane {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  padding: 13px 12px;
+  overflow-y: auto;
+  background: linear-gradient(#7ba2e7, #6375d6);
+}
+
+.content {
+  min-width: 0;
+  overflow-y: auto;
+  outline-offset: -3px;
+}
+
+.box summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3px 6px 4px 11px;
+  border-radius: 5px 5px 0 0;
+  background: linear-gradient(90deg, #fff, #c6d3f7);
+  color: #215dc6;
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+}
+
+.box summary::-webkit-details-marker {
+  display: none;
+}
+
+.box summary::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  margin: 4px 7px 0;
+  border: solid #215dc6;
+  border-width: 2px 0 0 2px;
+  rotate: 45deg;
+  transition: rotate 0.15s;
+}
+
+.box:not([open]) summary::after {
+  margin-top: -4px;
+  rotate: 225deg;
+}
+
+.box summary:hover {
+  color: #428eff;
+}
+
+.box > div {
+  display: grid;
+  gap: 7px;
+  padding: 10px 12px 12px;
+  border: 1px solid #fff;
+  border-top: 0;
+  background: #d6dff7;
+  color: #1c2f5c;
+  line-height: 1.4;
+}
+
+.link {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 1px 0;
+  border: 0;
+  background: none;
+  color: #215dc6;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.link:hover {
+  color: #1a53d8;
+  text-decoration: underline;
+}
+
+.group h3 {
+  padding: 0 14px 5px;
+  border-bottom: 1px solid;
+  border-image: linear-gradient(90deg, #70bfff, #fff0) 1;
+  color: #000;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.status {
+  display: flex;
+  flex: none;
+  gap: 16px;
+  justify-content: space-between;
+  padding: 3px 10px 4px;
+  border-top: 1px solid var(--luna-line);
+  font-size: 13px;
+}
+
+@media (max-width: 760px) {
+  .toolbar :is(a, button) {
+    min-height: 44px;
+  }
+
+  .address {
+    display: none;
+  }
+
+  /* На телефоні вміст і панель складаються в одну стрічку: гортається все разом. */
+  .body {
+    display: block;
+    overflow-y: auto;
+  }
+
+  .content {
+    overflow: visible;
+  }
+
+  .body {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+  }
+
+  .pane {
+    flex: none;
+    overflow: visible;
+  }
+
+  .link {
+    min-height: 40px;
+    align-items: center;
+  }
+}

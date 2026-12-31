@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { tourSteps } from '@/animations/tour';
+import { nextSection, tour } from '@/animations/tour';
 import { useDesktop } from '@/stores/useDesktop';
 
 const state = () => useDesktop.getState();
@@ -65,27 +65,37 @@ describe('менеджер вікон', () => {
   });
 });
 
-describe('екскурсія', () => {
-  it('дає той самий стан, коли гортають вперед і назад', () => {
-    const snapshots = tourSteps.map((_, index) => {
-      state().applyTour(index);
-      return state().windows.map(({ id, minimized }) => ({ id, minimized }));
-    });
-    for (let index = tourSteps.length - 1; index >= 0; index--) {
-      state().applyTour(index);
-      expect(state().windows.map(({ id, minimized }) => ({ id, minimized }))).toEqual(snapshots[index]);
-    }
+describe('перехід між теками', () => {
+  it('показує проєкт у тому самому вікні', () => {
+    state().open('projects');
+    const { key, x, y } = find('projects');
+    state().navigate('projects', 'project', 'port');
+    expect(state().windows).toHaveLength(1);
+    expect(find('project:port')).toMatchObject({ key, x, y });
+    expect(state().activeId).toBe('project:port');
   });
 
-  it('не чіпає вікна після ручної дії та продовжується на вимогу', () => {
-    state().applyTour(0);
+  it('не лишає двох вікон з тим самим проєктом', () => {
+    state().open('project', 'port');
+    state().open('projects');
+    state().navigate('projects', 'project', 'port');
+    expect(state().windows.map((win) => win.id)).toEqual(['project:port']);
+  });
+});
+
+describe('екскурсія', () => {
+  it('веде всіма розділами по черзі та починає спочатку', () => {
+    expect(tour.map(nextSection)).toEqual([...tour.slice(1), tour[0]]);
+    expect(nextSection(undefined)).toBe(tour[0]);
+    expect(nextSection('terminal')).toBe(tour[0]);
+  });
+
+  it('вітає профілем лише того, хто ще нічого не відкрив', () => {
+    state().greet();
+    expect(state().activeId).toBe('profile');
+    state().reset();
     state().open('terminal');
-    state().applyTour(4);
-    expect(state().activeId).toBe('terminal');
-    expect(state().tourIndex).toBe(4);
-    state().resumeTour();
-    expect(state().control).toBe('tour');
-    expect(state().activeId).toBe('projects');
-    expect(state().windows.some((win) => win.id === 'terminal')).toBe(false);
+    state().greet();
+    expect(state().windows.map((win) => win.id)).toEqual(['terminal']);
   });
 });

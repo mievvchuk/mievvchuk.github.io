@@ -1,0 +1,134 @@
+.site {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #14171c;
+  font-size: 16px;
+  pointer-events: none;
+}
+
+.header,
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px max(clamp(18px, 3.4vw, 52px), env(safe-area-inset-right)) 0 max(clamp(18px, 3.4vw, 52px), env(safe-area-inset-left));
+}
+
+.footer {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  padding-block: 0 calc(18px + var(--safe-bottom));
+}
+
+.name {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.header nav {
+  display: flex;
+  gap: clamp(14px, 2.4vw, 36px);
+  align-items: center;
+}
+
+.header a {
+  padding: 9px 0;
+  color: inherit;
+  text-decoration: underline 2px transparent;
+  text-underline-offset: 7px;
+  transition: text-decoration-color 0.15s;
+  pointer-events: auto;
+}
+
+.header a:hover,
+.header a[aria-current] {
+  text-decoration-color: var(--luna-blue);
+}
+
+.header .contact {
+  padding: 9px 18px 10px;
+  border-radius: 6px;
+  background: var(--luna-blue);
+  color: #fff;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+
+.header .contact:hover {
+  background: #003fb0;
+}
+
+.footer button {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-self: start;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #4a505a;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.footer button:last-child {
+  justify-self: end;
+}
+
+.footer button:hover {
+  color: #000;
+}
+
+.footer .play {
+  color: #14171c;
+  font-weight: 600;
+}
+
+.site :focus-visible {
+  outline-color: var(--luna-blue);
+  outline-offset: 4px;
+}
+
+@media (max-width: 760px) {
+  .site {
+    font-size: 15px;
+  }
+
+  .header {
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    padding-top: calc(16px + var(--safe-top));
+  }
+
+  .header nav {
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .header .contact {
+    padding-inline: 13px;
+  }
+
+  .wide {
+    display: none;
+  }
+}
+
+/* На вузькому екрані головна дія стоїть окремим рядком, інакше підписи злипаються. */
+@media (max-width: 520px) {
+  .footer {
+    grid-template-columns: 1fr auto;
+  }
+
+  .footer .play {
+    grid-column: 1 / 3;
+    grid-row: 1;
+    justify-self: center;
+  }
+}

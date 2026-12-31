@@ -41,7 +41,7 @@
   padding: 0 5px;
   background: #1c0000;
   color: #ff3324;
-  font: 30px/28px var(--bios);
+  font: 600 24px/28px var(--mono);
   letter-spacing: 2px;
 }
 

@@ -3,6 +3,13 @@
   inset: 0;
 }
 
+.frame {
+  position: absolute;
+  border: 1px solid #316ac5;
+  background: rgb(49 106 197 / 0.32);
+  pointer-events: none;
+}
+
 .icons {
   display: flex;
   flex-flow: column wrap;
@@ -19,14 +26,14 @@
   display: grid;
   gap: 4px;
   justify-items: center;
-  width: 88px;
+  width: 96px;
   padding: 4px 2px;
   border: 0;
   background: none;
   color: #fff;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.25;
-  text-shadow: 1px 1px 2px #000, 0 0 3px rgb(0 0 0 / 0.7);
+  text-shadow: 1px 1px 1px #000, 0 0 3px #000, 0 0 6px rgb(0 0 0 / 0.75);
   pointer-events: auto;
   animation: appear 0.18s both;
 }
@@ -63,6 +70,6 @@
 
   .icon {
     width: 100%;
-    font-size: 12.5px;
+    font-size: 13px;
   }
 }

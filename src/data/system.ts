@@ -18,7 +18,7 @@ export const biosLines: { text: string; pause?: number }[] = [
   { text: 'Checking Node.js Environment... OK', pause: 200 },
   { text: 'Mounting Project Library... OK', pause: 300 },
   { text: '' },
-  { text: 'Press ENTER or scroll to continue', pause: 400 },
+  { text: 'Scroll down or press ENTER', pause: 400 },
   { text: '' },
   { text: 'Booting operating system...' },
 ];

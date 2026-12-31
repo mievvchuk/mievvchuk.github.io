@@ -55,7 +55,8 @@ test('усі розділи меню «Пуск» відкриваються', a
   const titles = ['Мої проєкти', 'Технології', 'Освіта та досвід', 'Контакти', 'Резюме', 'Командний рядок', 'Блокнот', 'Сапер', 'Властивості: Екран', 'Про RE:BOOT'];
   for (const title of titles) {
     await page.getByRole('button', { name: 'Пуск' }).click();
-    await page.getByRole('group', { name: startMenu }).getByRole('button', { name: title }).click();
+    await page.getByRole('button', { name: 'Усі програми' }).click();
+    await page.getByRole('group', { name: startMenu }).getByRole('button', { name: title }).first().click();
     const win = windowOf(page, title);
     await expect(win).toBeVisible();
     await expect(win.getByText('Відкриваємо…', { exact: true })).toHaveCount(0);
@@ -78,7 +79,8 @@ test('сапер, командний рядок і кошик працюють',
   await enterDesktop(page);
   const launch = async (title: string) => {
     await page.getByRole('button', { name: 'Пуск' }).click();
-    await page.getByRole('group', { name: startMenu }).getByRole('button', { name: title }).click();
+    await page.getByRole('button', { name: 'Усі програми' }).click();
+    await page.getByRole('group', { name: startMenu }).getByRole('button', { name: title }).first().click();
   };
   await launch('Сапер');
   const mines = windowOf(page, 'Сапер');
@@ -106,29 +108,29 @@ test('сапер, командний рядок і кошик працюють',
   await expect(windowOf(page, 'Кошик')).toContainText('unfinished_ideas.txt');
 });
 
-test('екскурсія гортається скролом і поступається ручному керуванню', async ({ page }) => {
+test('екскурсія йде далі лише після натискання', async ({ page }) => {
   await enterDesktop(page);
-  const at = (fraction: number) =>
-    page.evaluate((f) => {
-      const tour = document.querySelectorAll<HTMLElement>('main > div[aria-hidden]');
-      const last = tour[tour.length - 1]!;
-      scrollTo(0, last.offsetTop + f * (last.offsetHeight - innerHeight));
-    }, fraction);
-  await at(0.23);
+  const next = page.getByRole('button', { name: /^Далі:/ });
+  await next.click();
   await expect(windowOf(page, 'Мої проєкти')).toBeVisible();
-  await expect(windowOf(page, 'Мій профіль')).toBeHidden();
-  await at(0.99);
-  await expect(windowOf(page, 'Контакти')).toBeVisible();
-  await at(0.01);
-  await expect(windowOf(page, 'Мій профіль')).toBeVisible();
-  await expect(windowOf(page, 'Контакти')).toHaveCount(0);
+  await expect(next).toHaveText('Далі: Технології');
+});
 
-  await shortcut(page, 'Технології').dblclick();
-  await expect(windowOf(page, 'Технології')).toBeVisible();
-  await at(0.99);
-  await page.waitForTimeout(500);
-  await expect(windowOf(page, 'Контакти')).toHaveCount(0);
-  await expect(windowOf(page, 'Технології')).toBeVisible();
+test('провідник: проєкт відкривається в тому самому вікні', async ({ page }) => {
+  await enterDesktop(page);
+  await shortcut(page, 'Мій комп’ютер').dblclick();
+  const computer = windowOf(page, 'Мій комп’ютер');
+  await computer.getByRole('button', { name: /^Мої проєкти/ }).click();
+  await windowOf(page, 'Мої проєкти').getByRole('button', { name: /^Portune/ }).click();
+  await expect(windowOf(page, 'Portune')).toBeVisible();
+  await expect(windowOf(page, 'Мої проєкти')).toHaveCount(0);
+  await windowOf(page, 'Portune').getByRole('button', { name: 'Вперед' }).click();
+  await expect(windowOf(page, 'Port')).toBeVisible();
+  await windowOf(page, 'Port').getByRole('button', { name: 'Назад' }).click();
+  await expect(windowOf(page, 'Мої проєкти')).toBeVisible();
+  await windowOf(page, 'Мої проєкти').getByRole('button', { name: 'Файл' }).click();
+  await windowOf(page, 'Мої проєкти').getByRole('button', { name: 'Закрити', exact: true }).last().click();
+  await expect(windowOf(page, 'Мої проєкти')).toHaveCount(0);
 });
 
 test('вимкнення повертає до 3D-сцени', async ({ page }) => {

@@ -5,10 +5,10 @@ import { useSystem } from '@/stores/useSystem';
 import { hasWebGL, prefersReducedMotion } from '@/utils/quality';
 import styles from './Stage.module.css';
 
-const RoomCanvas = lazy(() => import('@/scenes/ComputerRoom/RoomCanvas'));
+const StudioCanvas = lazy(() => import('@/scenes/Studio/StudioCanvas'));
 
 /** Центр екрана на резервних рендерах у частках ширини та висоти. Значення друкує scripts/assets/capture.mjs. */
-const FOCUS = { landscape: [0.49, 0.391], portrait: [0.5, 0.458] } as const;
+const FOCUS = { landscape: [0.5, 0.421], portrait: [0.5, 0.459] } as const;
 
 type Mode = 'waiting' | 'webgl' | 'poster';
 
@@ -36,6 +36,7 @@ function usePosterZoom(enabled: boolean) {
 export function Stage({ ref }: { ref: Ref<HTMLDivElement> }) {
   const [mode, setMode] = useState<Mode>('waiting');
   const [active, setActive] = useState(true);
+  const onDesktop = useSystem((state) => state.phase === 'desktop');
   const scene = useSystem((state) => state.scene);
   const setScene = useSystem((state) => state.setScene);
   const still = prefersReducedMotion();
@@ -43,23 +44,25 @@ export function Stage({ ref }: { ref: Ref<HTMLDivElement> }) {
   const poster = usePosterZoom(fallback && !still);
 
   useEffect(() => {
-    if (still || !hasWebGL()) {
+    // Хто прийшов за прямим посиланням одразу на робочий стіл, сцену отримає, коли вийде до монітора.
+    if (mode !== 'waiting' || onDesktop) return;
+    const start = () => {
+      if (!still && hasWebGL()) return setMode('webgl');
       setMode('poster');
       setScene('unavailable');
-      return;
-    }
+    };
+    if (still) return start();
     // Сцену вантажимо після першого показу сторінки, щоб не затримувати текст і кнопки.
-    const start = () => setMode('webgl');
     if ('requestIdleCallback' in window) {
       const id = requestIdleCallback(start, { timeout: 1200 });
       return () => cancelIdleCallback(id);
     }
     const id = setTimeout(start, 300);
     return () => clearTimeout(id);
-  }, [setScene, still]);
+  }, [mode, onDesktop, setScene, still]);
 
   useEffect(() => {
-    // Коли кімнату закрито завантаженням, рендер зупиняється.
+    // Коли монітор закрито завантаженням, рендер зупиняється.
     let previous = true;
     const check = () => {
       const next = introState.progress < STAGE.boot[1] + 0.02;
@@ -81,20 +84,19 @@ export function Stage({ ref }: { ref: Ref<HTMLDivElement> }) {
         }}
       >
         <picture>
-          <source srcSet={fallback ? '/textures/room-portrait-bios.webp' : '/textures/room-portrait.webp'} media="(max-aspect-ratio: 1/1)" />
-          <img src={fallback ? '/textures/room-bios.webp' : '/textures/room.webp'} alt="Старий комп’ютер на дерев’яному столі у світлі настільної лампи" fetchPriority="high" />
+          <source srcSet={fallback ? '/textures/monitor-portrait-bios.webp' : '/textures/monitor-portrait.webp'} media="(max-aspect-ratio: 1/1)" />
+          <img src={fallback ? '/textures/monitor-bios.webp' : '/textures/monitor.webp'} alt="Старий комп’ютерний монітор на білому тлі" fetchPriority="high" />
         </picture>
       </div>
       {mode === 'webgl' && scene !== 'unavailable' && (
         <div className={styles.canvas} data-ready={scene === 'ready' || undefined}>
           <ErrorBoundary fallback={null} onError={() => setScene('unavailable')}>
             <Suspense fallback={null}>
-              <RoomCanvas active={active} />
+              <StudioCanvas active={active} />
             </Suspense>
           </ErrorBoundary>
         </div>
       )}
-      <div className={styles.vignette} />
     </div>
   );
 }

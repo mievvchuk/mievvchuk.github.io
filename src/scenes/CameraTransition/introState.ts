@@ -6,11 +6,14 @@ export const introState = { progress: 0 };
 
 /** Межі етапів у частках прогресу. Етапи навмисно перекриваються: так не виникає порожніх проміжків. */
 export const STAGE = {
-  dolly: [0, 0.64],
-  pass: [0.58, 0.74],
-  boot: [0.7, 0.78],
-  loading: [0.76, 0.9],
-  desktop: [0.9, 1],
+  /** Один повний оберт монітора. */
+  turn: [0, 0.5],
+  dolly: [0.16, 0.66],
+  pass: [0.6, 0.74],
+  boot: [0.7, 0.76],
+  loading: [0.76, 0.87],
+  welcome: [0.86, 0.95],
+  desktop: [0.94, 1],
 } as const;
 
 export const range = (value: number, [from, to]: readonly [number, number]) =>

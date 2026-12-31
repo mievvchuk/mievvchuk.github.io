@@ -62,7 +62,7 @@ function seo(site: string, { title, description, path }: (typeof pages)['/']) {
     ['property', 'og:image', `${site}/og.jpg`],
     ['property', 'og:image:width', '1200'],
     ['property', 'og:image:height', '630'],
-    ['property', 'og:image:alt', 'Старий комп’ютер на дерев’яному столі, на екрані BIOS'],
+    ['property', 'og:image:alt', 'Старий комп’ютерний монітор на білому тлі, на екрані BIOS'],
     ['name', 'twitter:card', 'summary_large_image'],
   ];
   return [

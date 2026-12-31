@@ -1,0 +1,38 @@
+.groups {
+  display: grid;
+  gap: 22px;
+  padding: 16px 0 26px;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(214px, 1fr));
+  gap: 4px 8px;
+  padding: 10px 12px 0;
+  list-style: none;
+}
+
+.tiles :is(a, button) {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  width: 100%;
+  padding: 6px;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  color: #000;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.tiles :is(a, button):hover {
+  background: #e4edfb;
+}
+
+.tiles small {
+  display: block;
+  color: #66635a;
+  font-size: 13px;
+}

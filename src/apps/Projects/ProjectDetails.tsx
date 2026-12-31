@@ -1,9 +1,10 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useState } from 'react';
-import controls from '@/components/ui/controls.module.css';
-import { Icon } from '@/components/ui/Icon';
+import { Explorer, PaneBox, PaneLink } from '@/components/windows/Explorer';
 import type { AppProps } from '@/components/windows/registry';
-import { projectById } from '@/data/projects';
+import { projectById, projects } from '@/data/projects';
+import type { Project } from '@/types/content';
+import { useDesktop } from '@/stores/useDesktop';
 import styles from './ProjectDetails.module.css';
 
 function List({ title, items }: { title: string; items: string[] }) {
@@ -20,89 +21,101 @@ function List({ title, items }: { title: string; items: string[] }) {
   );
 }
 
-export default function ProjectDetails({ param }: AppProps) {
-  const project = projectById(param ?? '');
+function Shots({ shots }: { shots: Project['shots'] }) {
   const [index, setIndex] = useState(0);
+  const shot = shots[index];
+  if (!shot) return null;
+  const move = (step: number) => setIndex((index + step + shots.length) % shots.length);
+  return (
+    <figure className={styles.viewer}>
+      <img src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} />
+      <figcaption>
+        {shots.length > 1 && (
+          <button type="button" onClick={() => move(-1)} aria-label="Попередній скриншот">
+            <ChevronLeft size={20} aria-hidden />
+          </button>
+        )}
+        <span aria-live="polite">
+          {shot.alt}
+          {shots.length > 1 && ` (${index + 1} з ${shots.length})`}
+        </span>
+        {shots.length > 1 && (
+          <button type="button" onClick={() => move(1)} aria-label="Наступний скриншот">
+            <ChevronRight size={20} aria-hidden />
+          </button>
+        )}
+      </figcaption>
+    </figure>
+  );
+}
+
+export default function ProjectDetails({ param, windowId }: AppProps) {
+  const project = projectById(param ?? '');
+  const { navigate, open } = useDesktop.getState();
   if (!project) return <p className={styles.missing}>Такого проєкту немає. Відкрийте «Мої проєкти», щоб побачити всі.</p>;
 
-  const { shots } = project;
-  const shot = shots[index];
-  const move = (step: number) => setIndex((index + step + shots.length) % shots.length);
+  const next = projects[(projects.indexOf(project) + 1) % projects.length]!;
+  const toList = { label: 'Мої проєкти', run: () => navigate(windowId, 'projects') };
+  const toNext = { label: `Наступний проєкт: ${next.name}`, run: () => navigate(windowId, 'project', next.id) };
 
   return (
-    <article className={styles.page} tabIndex={0} aria-label={project.name}>
-      {shot && (
-        <figure className={styles.viewer}>
-          <img src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} />
-          <figcaption>
-            {shots.length > 1 && (
-              <button type="button" onClick={() => move(-1)} aria-label="Попередній скриншот">
-                <ChevronLeft size={20} aria-hidden />
-              </button>
+    <Explorer
+      windowId={windowId}
+      icon="folder"
+      address={`C:\\Портфоліо\\Проєкти\\${project.name}`}
+      back={toList}
+      forward={toNext}
+      status={project.status ?? 'Готово'}
+      pane={
+        <>
+          <PaneBox title="Завдання для проєкту">
+            {project.demo && (
+              <PaneLink icon="globe" href={project.demo}>
+                Відкрити демо
+              </PaneLink>
             )}
-            <span aria-live="polite">
-              {shot.alt}
-              {shots.length > 1 && ` (${index + 1} з ${shots.length})`}
-            </span>
-            {shots.length > 1 && (
-              <button type="button" onClick={() => move(1)} aria-label="Наступний скриншот">
-                <ChevronRight size={20} aria-hidden />
-              </button>
+            {project.repo && (
+              <PaneLink icon="github" href={project.repo}>
+                Репозиторій
+              </PaneLink>
             )}
-          </figcaption>
-        </figure>
-      )}
-
-      <div className={styles.columns}>
-        <div className={styles.main}>
-          <header>
-            <p className={styles.name}>{project.name}</p>
-            <p className={styles.tagline}>{project.tagline}</p>
-          </header>
-          {project.description.map((text) => (
-            <p key={text}>{text}</p>
-          ))}
-          <List title="Можливості" items={project.features} />
-          <List title="Як побудовано" items={project.architecture} />
-        </div>
-
-        <aside className={styles.side} aria-label="Відомості про проєкт">
-          {project.status && (
-            <div>
-              <h3>Стан</h3>
-              <p>{project.status}</p>
-            </div>
-          )}
+            <PaneLink icon="mail" onClick={() => open('contacts')}>
+              Запитати про проєкт
+            </PaneLink>
+            <PaneLink icon="folder" onClick={toNext.run}>
+              Далі: {next.name}
+            </PaneLink>
+          </PaneBox>
           {project.tech.length > 0 && (
-            <div>
-              <h3>Технології</h3>
-              <ul>
+            <PaneBox title="Технології">
+              <ul className={styles.tech}>
                 {project.tech.map((name) => (
                   <li key={name}>{name}</li>
                 ))}
               </ul>
-            </div>
+            </PaneBox>
           )}
-          {(project.repo || project.repoPrivate || project.demo) && (
-            <div className={styles.links}>
-              <h3>Посилання</h3>
-              {project.demo && (
-                <a className={controls.button} href={project.demo} target="_blank" rel="noopener">
-                  <Icon name="globe" size={18} />
-                  Відкрити демо
-                </a>
-              )}
-              {project.repo && (
-                <a className={controls.button} href={project.repo} target="_blank" rel="noopener">
-                  <Icon name="github" size={18} />
-                  Репозиторій
-                </a>
-              )}
+          {(project.status || project.repoPrivate) && (
+            <PaneBox title="Докладно">
+              {project.status && <p>{project.status}</p>}
               {project.repoPrivate && <p>Репозиторій закритий.</p>}
-            </div>
+            </PaneBox>
           )}
-        </aside>
-      </div>
-    </article>
+        </>
+      }
+    >
+      <article key={project.id} className={styles.page}>
+        <header>
+          <p className={styles.name}>{project.name}</p>
+          <p className={styles.tagline}>{project.tagline}</p>
+        </header>
+        <Shots shots={project.shots} />
+        {project.description.map((text) => (
+          <p key={text}>{text}</p>
+        ))}
+        <List title="Можливості" items={project.features} />
+        <List title="Як побудовано" items={project.architecture} />
+      </article>
+    </Explorer>
   );
 }

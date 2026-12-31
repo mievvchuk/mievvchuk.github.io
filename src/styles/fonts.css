@@ -1,35 +1,29 @@
-/* Tahoma береться із системи. Де її немає, завантажується PT Sans Caption з подібними пропорціями та кирилицею. */
+/* Commissioner для інтерфейсу, IBM Plex Mono для BIOS, командного рядка та Блокнота. Обидва мають рідну кирилицю. */
 @font-face {
-  font-family: 'XP UI';
-  font-weight: 400;
+  font-family: 'Commissioner';
+  font-weight: 100 900;
   font-display: swap;
-  src: local('Tahoma'), url('@fontsource/pt-sans-caption/files/pt-sans-caption-cyrillic-400-normal.woff2') format('woff2');
+  src: url('@fontsource-variable/commissioner/files/commissioner-cyrillic-wght-normal.woff2') format('woff2');
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 @font-face {
-  font-family: 'XP UI';
-  font-weight: 700;
+  font-family: 'Commissioner';
+  font-weight: 100 900;
   font-display: swap;
-  src: local('Tahoma Bold'), local('Tahoma-Bold'), url('@fontsource/pt-sans-caption/files/pt-sans-caption-cyrillic-700-normal.woff2') format('woff2');
+  src: url('@fontsource-variable/commissioner/files/commissioner-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-weight: 400;
+  font-display: swap;
+  src: url('@fontsource/ibm-plex-mono/files/ibm-plex-mono-cyrillic-400-normal.woff2') format('woff2');
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 @font-face {
-  font-family: 'XP UI';
+  font-family: 'IBM Plex Mono';
   font-weight: 400;
   font-display: swap;
-  src: local('Tahoma'), url('@fontsource/pt-sans-caption/files/pt-sans-caption-latin-400-normal.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212;
-}
-@font-face {
-  font-family: 'XP UI';
-  font-weight: 700;
-  font-display: swap;
-  src: local('Tahoma Bold'), local('Tahoma-Bold'), url('@fontsource/pt-sans-caption/files/pt-sans-caption-latin-700-normal.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212;
-}
-@font-face {
-  font-family: 'VT323';
-  font-weight: 400;
-  font-display: swap;
-  src: url('@fontsource/vt323/files/vt323-latin-400-normal.woff2') format('woff2');
+  src: url('@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }

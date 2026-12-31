@@ -1,9 +1,13 @@
 .intro {
-  height: 480svh;
+  height: 440svh;
 }
 
 .introShort {
   height: 90svh;
+}
+
+.end {
+  height: 100svh;
 }
 
 .desktop {

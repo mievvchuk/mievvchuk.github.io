@@ -7,15 +7,11 @@
   --luna-select: #316ac5;
   --luna-link: #0b3fae;
   --luna-green: #3c873c;
-  --room: #0b0806;
-  --crt: #04070a;
-  --amber: #ffe27a;
 
-  --ui: 'XP UI', Tahoma, Verdana, 'DejaVu Sans', sans-serif;
-  --mono: 'Lucida Console', 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace;
-  --bios: 'VT323', 'Lucida Console', monospace;
+  --ui: Commissioner, Tahoma, Verdana, sans-serif;
+  --mono: 'IBM Plex Mono', Consolas, 'DejaVu Sans Mono', monospace;
 
-  --taskbar: 30px;
+  --taskbar: 34px;
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --safe-top: env(safe-area-inset-top, 0px);
 }
@@ -33,14 +29,16 @@
 }
 
 html {
-  background: var(--room);
+  background: #fff;
+  /* Власна смуга прокрутки сторінки сперечалася б зі смугами вікон системи. */
+  scrollbar-width: none;
   color-scheme: light;
   -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
-  font: 13px/1.5 var(--ui);
+  font: 14px/1.5 var(--ui);
   color: #111;
   overflow-x: clip;
   overscroll-behavior-y: none;
@@ -92,6 +90,10 @@ figure {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+html[data-locked] {
+  overflow: hidden;
 }
 
 html.lenis,

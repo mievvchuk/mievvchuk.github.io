@@ -1,13 +1,14 @@
 import { Volume2, VolumeX } from 'lucide-react';
 import { useRef, useState } from 'react';
+import { story } from '@/animations/scroll';
 import { Icon } from '@/components/ui/Icon';
 import { Logo } from '@/components/ui/Logo';
 import { windowTitle } from '@/components/windows/registry';
 import { apps } from '@/data/apps';
-import { useClock } from '@/hooks/useClock';
 import { useSound } from '@/hooks/useSound';
 import { useDesktop } from '@/stores/useDesktop';
 import { sound } from '@/utils/sound';
+import { Clock } from './Clock';
 import { StartMenu } from './StartMenu';
 import { TourBalloon } from './TourBalloon';
 import styles from './Taskbar.module.css';
@@ -19,7 +20,6 @@ export function Taskbar() {
   const activeId = useDesktop((state) => state.activeId);
   const toggle = useDesktop((state) => state.toggleFromTaskbar);
   const [soundOn, toggleSound] = useSound();
-  const { time, date, iso } = useClock();
 
   const closeMenu = (restoreFocus: boolean) => {
     setMenuOpen(false);
@@ -44,6 +44,14 @@ export function Taskbar() {
           <Logo size={20} />
           Пуск
         </button>
+        <div className={styles.quick} role="group" aria-label="Швидкий запуск">
+          <button type="button" onClick={useDesktop.getState().showDesktop} title="Згорнути всі вікна" aria-label="Згорнути всі вікна">
+            <Icon name="desktop" size={20} />
+          </button>
+          <button type="button" onClick={story.leave} title="На головну сторінку" aria-label="На головну сторінку">
+            <Icon name="globe" size={20} />
+          </button>
+        </div>
         <ul className={styles.tasks} aria-label="Відкриті вікна">
           {windows.map(({ id, app, param }) => (
             <li key={id}>
@@ -59,9 +67,7 @@ export function Taskbar() {
           <button type="button" onClick={toggleSound} aria-pressed={soundOn} aria-label={soundOn ? 'Вимкнути звук' : 'Увімкнути звук'}>
             {soundOn ? <Volume2 size={16} aria-hidden /> : <VolumeX size={16} aria-hidden />}
           </button>
-          <time dateTime={iso} title={date}>
-            {time}
-          </time>
+          <Clock />
         </div>
       </footer>
     </>

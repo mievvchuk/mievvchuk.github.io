@@ -9,7 +9,8 @@ import { PowerDialog } from './PowerDialog';
 import styles from './StartMenu.module.css';
 
 const main: AppId[] = ['profile', 'projects', 'skills', 'experience', 'contacts', 'resume'];
-const extra: AppId[] = ['terminal', 'notepad', 'minesweeper', 'display', 'about'];
+const side: AppId[] = ['computer', 'display', 'about'];
+const all: AppId[] = ['computer', ...main, 'terminal', 'notepad', 'minesweeper', 'display', 'recycle', 'about'];
 
 interface Props {
   anchor: RefObject<HTMLButtonElement | null>;
@@ -18,6 +19,7 @@ interface Props {
 
 export function StartMenu({ anchor, onClose }: Props) {
   const menu = useRef<HTMLDivElement>(null);
+  const [showAll, setShowAll] = useState(false);
   const [power, setPower] = useState(false);
   const open = useDesktop((state) => state.open);
   const links = profile.contacts.filter((contact) => contact.href && contact.id !== 'email');
@@ -35,9 +37,9 @@ export function StartMenu({ anchor, onClose }: Props) {
 
   if (power) return <PowerDialog onCancel={() => onClose(true)} />;
 
-  const launch = (app: AppId) => (
+  const launch = (app: AppId, size: number) => (
     <button key={app} type="button" onClick={() => (onClose(false), open(app))}>
-      <Icon name={apps[app].icon} size={main.includes(app) ? 30 : 22} />
+      <Icon name={apps[app].icon} size={size} />
       {apps[app].title}
     </button>
   );
@@ -54,24 +56,30 @@ export function StartMenu({ anchor, onClose }: Props) {
       }}
     >
       <header className={styles.user}>
-        <Icon name="user" size={46} />
+        <Icon name="user" size={50} />
         <span>{profile.name}</span>
       </header>
       <div className={styles.columns}>
-        <div className={styles.main}>{main.map(launch)}</div>
+        <div className={styles.main}>
+          <div className={showAll ? styles.all : styles.pinned}>{(showAll ? all : main).map((app) => launch(app, showAll ? 20 : 32))}</div>
+          <button type="button" className={styles.more} onClick={() => setShowAll(!showAll)}>
+            {showAll ? 'Назад' : 'Усі програми'}
+            <i data-back={showAll || undefined} />
+          </button>
+        </div>
         <div className={styles.side}>
+          {side.map((app) => launch(app, 24))}
+          <hr />
           {links.map((link) => (
             <a key={link.id} href={link.href!} target="_blank" rel="noopener">
-              <Icon name={link.id} size={22} />
+              <Icon name={link.id} size={24} />
               {link.label}
             </a>
           ))}
           <hr />
-          {extra.map(launch)}
-          <hr />
-          <button type="button" onClick={() => (onClose(false), useDesktop.getState().resumeTour(), story.toStep(0))}>
-            <Icon name="globe" size={22} />
-            Екскурсія спочатку
+          <button type="button" onClick={() => (onClose(false), story.leave())}>
+            <Icon name="globe" size={24} />
+            На головну
           </button>
         </div>
       </div>

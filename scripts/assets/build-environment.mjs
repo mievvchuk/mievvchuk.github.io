@@ -1,4 +1,4 @@
-// Запікає відбиття кімнати: шість граней куба та рівні розмиття для різної шорсткості (PMREM).
+// Запікає відбиття білої студії: шість граней куба та рівні розмиття для різної шорсткості (PMREM).
 // У браузері цей розрахунок блокував би сторінку майже на секунду.
 // Рівні рахує встановлена версія three, тому після її оновлення скрипт треба запустити знову.
 // Потрібен запущений dev-сервер: npm run dev
@@ -12,7 +12,7 @@ await page.goto(new URL('/cv/', url).href);
 const { levels, max } = await page.evaluate(async () => {
   const THREE = await import('/node_modules/three/build/three.module.js');
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color('#120c08');
+  scene.background = new THREE.Color(0.62, 0.64, 0.67);
   const panel = (color, intensity, position, [w, h], target) => {
     const material = new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(intensity), side: THREE.DoubleSide, toneMapped: false });
     const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), material);
@@ -20,9 +20,13 @@ const { levels, max } = await page.evaluate(async () => {
     mesh.lookAt(...target);
     scene.add(mesh);
   };
-  panel('#ffc68a', 3.2, [5, 5, 1], [4, 3], [0, 1, 0]);
-  panel('#7f9dc4', 1.1, [-7, 4, 5], [2.6, 4.4], [0, 1, 0]);
-  panel('#caa07a', 0.5, [0, 8, 6], [10, 3], [0, 0, 0]);
+  // Великі софтбокси зліва та згори, темні смуги з боків: без них світлий пластик губиться на білому.
+  panel('#ffffff', 3.4, [-6, 6, 5], [6, 5], [0, 1, 0]);
+  panel('#ffffff', 2.2, [1, 9, -1], [9, 6], [0, 0, 0]);
+  panel('#f2f6ff', 1.6, [7, 4, 3], [2, 6], [0, 1, 0]);
+  panel('#15161a', 1, [9, 1, -3], [5, 9], [0, 1, 0]);
+  panel('#15161a', 1, [-9, 0, -3], [5, 7], [0, 1, 0]);
+  panel('#2a2c31', 1, [0, 0.5, 9], [9, 3], [0, 1, 0]);
 
   const renderer = new THREE.WebGLRenderer();
   const target = new THREE.PMREMGenerator(renderer).fromScene(scene);

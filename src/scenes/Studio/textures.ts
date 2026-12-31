@@ -27,15 +27,8 @@ interface Options {
 }
 
 const list = {
-  wood: { file: 'wood-color', color: true, sharp: true },
-  woodRough: { file: 'wood-rough', sharp: true },
-  woodNormal: { file: 'wood-normal', sharp: true },
   grain: { file: 'plastic-normal', repeat: [1, 1], flip: true },
-  keys: { file: 'keys', color: true, sharp: true },
-  paper: { file: 'paper', color: true, flip: true },
-  wall: { file: 'wall-color', color: true, repeat: [5, 3], flip: true },
-  wallNormal: { file: 'wall-normal', repeat: [5, 3], flip: true },
-  deskAo: { file: 'desk-ao' },
+  label: { file: 'label', color: true, sharp: true, flip: true },
 } satisfies Record<string, Options>;
 
 type Name = keyof typeof list;
@@ -91,7 +84,7 @@ const bitmap = (imageOrientation: ImageOrientation) => (loader: ImageBitmapLoade
   loader.setOptions({ imageOrientation, premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
 
 /** Зображення декодуються поза головним потоком, тому завантаження не гальмує сторінку. */
-export function useRoomTextures() {
+export function useStudioTextures() {
   const gl = useThree((state) => state.gl);
   const straight = useLoader(ImageBitmapLoader, [...upright.map((name) => path(list[name].file)), path('environment')], bitmap('from-image'));
   const turned = useLoader(ImageBitmapLoader, flipped.map((name) => path(list[name].file)), bitmap('flipY'));

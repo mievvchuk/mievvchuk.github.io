@@ -9,7 +9,7 @@ import styles from './ShutdownScreen.module.css';
 
 type Step = 'message' | 'collapse' | 'fade';
 
-/** Завершення роботи: повідомлення, згасання променя, повернення камери до столу. */
+/** Завершення роботи: повідомлення, згасання променя, повернення камери до монітора. */
 export function ShutdownScreen() {
   const running = useSystem((state) => state.phase === 'shutdown');
   const [step, setStep] = useState<Step>('message');
@@ -18,7 +18,6 @@ export function ShutdownScreen() {
     if (!running) return;
     setStep('message');
     sound.shutdown();
-    story.lock(true);
     const reduced = prefersReducedMotion();
     const timers = [
       setTimeout(() => setStep('collapse'), 1500),
@@ -28,9 +27,7 @@ export function ShutdownScreen() {
         useDesktop.getState().reset();
         restartBios();
         sound.quiet();
-        story.lock(false);
-        if (reduced) story.toTop();
-        else story.rewind();
+        story.leave();
         setTimeout(() => setPhase('intro'), reduced ? 0 : 600);
       }, 2150),
     ];

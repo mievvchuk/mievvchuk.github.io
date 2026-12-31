@@ -4,7 +4,7 @@ import { PerspectiveCamera } from 'three';
 import { cameraPose } from './cameraPose';
 import { introState } from './introState';
 
-/** Рухає камеру від столу до скла слідом за скролом і трохи відхиляє її за курсором. */
+/** Рухає камеру до скла слідом за скролом і трохи відхиляє її за курсором. */
 export function CameraRig() {
   const pointer = useRef({ x: 0, y: 0, sx: 0, sy: 0 });
   const aspect = useThree((state) => state.size.width / state.size.height);

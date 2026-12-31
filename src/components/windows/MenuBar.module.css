@@ -1,0 +1,60 @@
+.bar {
+  display: flex;
+  flex: none;
+  padding: 1px 3px;
+  border-bottom: 1px solid #d8d2bd;
+}
+
+.slot {
+  position: relative;
+}
+
+.bar button {
+  min-height: 26px;
+  padding: 2px 9px 3px;
+  border: 0;
+  background: none;
+}
+
+.slot > button:is(:hover, [aria-expanded='true']) {
+  background: var(--luna-select);
+  color: #fff;
+}
+
+.popup {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 5;
+  display: grid;
+  min-width: 210px;
+  padding: 2px;
+  border: 1px solid var(--luna-line);
+  background: #fff;
+  box-shadow: 3px 3px 4px rgb(0 0 0 / 0.35);
+}
+
+.popup button {
+  padding: 4px 24px 5px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.popup button:is(:hover, :focus-visible) {
+  outline: none;
+  background: var(--luna-select);
+  color: #fff;
+}
+
+.popup hr {
+  width: calc(100% - 6px);
+  margin: 3px;
+  border: 0;
+  border-top: 1px solid var(--luna-line);
+}
+
+@media (pointer: coarse) {
+  .bar button {
+    min-height: 40px;
+  }
+}

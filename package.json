@@ -15,14 +15,14 @@
     "test": "vitest run",
     "e2e": "playwright test",
     "check:content": "node scripts/check-content.ts",
-    "assets:models": "node scripts/assets/build-room.mjs",
+    "assets:models": "node scripts/assets/build-monitor.mjs",
     "assets:textures": "node scripts/assets/build-textures.mjs",
     "assets:environment": "node scripts/assets/build-environment.mjs",
     "assets:renders": "node scripts/assets/capture.mjs"
   },
   "dependencies": {
-    "@fontsource/pt-sans-caption": "^6.0.0",
-    "@fontsource/vt323": "^6.0.2",
+    "@fontsource-variable/commissioner": "^6.0.2",
+    "@fontsource/ibm-plex-mono": "^6.0.2",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
     "gsap": "^3.15.1",

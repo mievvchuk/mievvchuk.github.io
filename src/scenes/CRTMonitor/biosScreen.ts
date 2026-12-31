@@ -8,7 +8,7 @@ const LINE = 42;
 const LEFT = 62;
 const TOP = 92;
 const CHAR_DELAY = 14;
-const FONT = '40px "VT323", "Lucida Console", monospace';
+const FONT = '31px "IBM Plex Mono", "Lucida Console", monospace';
 
 /** Рядок про запуск системи з'являється лише тоді, коли відвідувач почав рух. */
 const LAST = biosLines.length - 1;

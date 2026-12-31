@@ -11,6 +11,7 @@ type View = LazyExoticComponent<ComponentType<AppProps>>;
 
 /** Кожен застосунок завантажується окремо, під час першого відкриття. */
 export const appViews: Record<AppId, View> = {
+  computer: lazy(() => import('@/apps/Computer/Computer')),
   profile: lazy(() => import('@/apps/Profile/Profile')),
   projects: lazy(() => import('@/apps/Projects/Projects')),
   project: lazy(() => import('@/apps/Projects/ProjectDetails')),
