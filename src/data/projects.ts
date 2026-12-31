@@ -31,7 +31,9 @@ export const projects: Project[] = [
     repo: null,
     repoPrivate: true,
     demo: null,
-    shots: [],
+    shots: [
+      { src: '/projects/portune-album.webp', alt: 'Portune: сторінка альбому та програвач', width: 1280, height: 800 },
+    ],
     color: '#ffbf47',
   },
   {
@@ -60,7 +62,10 @@ export const projects: Project[] = [
     repo: null,
     repoPrivate: true,
     demo: null,
-    shots: [],
+    shots: [
+      { src: '/projects/port-chat.webp', alt: 'Port: чат у світлій темі, тестова розмова', width: 1280, height: 800 },
+      { src: '/projects/port-dark.webp', alt: 'Port: той самий чат у темній темі', width: 1280, height: 800 },
+    ],
     color: '#4aa8d8',
   },
   {
@@ -116,7 +121,11 @@ export const projects: Project[] = [
     repo: null,
     repoPrivate: true,
     demo: null,
-    shots: [],
+    shots: [
+      { src: '/projects/glide-newtab-light.webp', alt: 'Glide: нова вкладка', width: 1280, height: 720 },
+      { src: '/projects/glide-shield-light.webp', alt: 'Glide: сторінка «Захист»', width: 1280, height: 720 },
+      { src: '/projects/glide-settings-dark.webp', alt: 'Glide: налаштування у темній темі', width: 1280, height: 720 },
+    ],
     color: '#2f7fe0',
   },
   {
@@ -143,7 +152,9 @@ export const projects: Project[] = [
     status: 'Відкритий код, проєкт оновлюється',
     repo: 'https://github.com/mievvchuk/lab-submission-queue-bot',
     demo: null,
-    shots: [],
+    shots: [
+      { src: '/projects/queue-screens.webp', alt: 'Електронна черга: головна, список черг і черга на парі, демонстраційні дані', width: 1280, height: 800 },
+    ],
     color: '#5a9e3d',
   },
 ];
