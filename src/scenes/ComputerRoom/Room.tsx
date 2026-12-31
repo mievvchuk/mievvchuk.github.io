@@ -1,19 +1,14 @@
-import { Environment, Lightformer, useTexture } from '@react-three/drei';
 import { useLoader, useThree } from '@react-three/fiber';
 import { useEffect, useMemo } from 'react';
-import { AdditiveBlending, type BufferGeometry, CanvasTexture, type Mesh, Object3D, RepeatWrapping, SRGBColorSpace, type Texture } from 'three';
+import { AdditiveBlending, type BufferGeometry, CanvasTexture, type Mesh, Object3D, SRGBColorSpace } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { CRTMonitor } from '@/scenes/CRTMonitor/CRTMonitor';
+import { useRoomTextures } from './textures';
 
 const LAMP_BULB = [3.83, 3.99, 1.14] as const;
 const PARTS = ['plastic', 'keys', 'metal', 'enamel', 'cable', 'paper', 'desk', 'bulb', 'glass'] as const;
 type Part = (typeof PARTS)[number];
-
-const tile = (texture: Texture, x: number, y = x) => {
-  texture.wrapS = texture.wrapT = RepeatWrapping;
-  texture.repeat.set(x, y);
-};
 
 /** М'який ореол навколо лампи замість важкого bloom на весь кадр. */
 function useHalo() {
@@ -36,30 +31,9 @@ function useHalo() {
 }
 
 export function Room({ shadowSize, onReady }: { shadowSize: number; onReady: () => void }) {
-  const gl = useThree((state) => state.gl);
+  const { gl, scene, camera } = useThree();
   const gltf = useLoader(GLTFLoader, '/models/room.glb', (loader) => loader.setMeshoptDecoder(MeshoptDecoder));
-  const textures = useTexture({
-    wood: '/textures/wood-color.webp',
-    woodRough: '/textures/wood-rough.webp',
-    woodNormal: '/textures/wood-normal.webp',
-    grain: '/textures/plastic-normal.webp',
-    keys: '/textures/keys.webp',
-    paper: '/textures/paper.webp',
-    wall: '/textures/wall-color.webp',
-    wallNormal: '/textures/wall-normal.webp',
-    deskAo: '/textures/desk-ao.webp',
-  });
-  // Налаштування має відбутися до першого завантаження текстур у відеопам'ять.
-  useMemo(() => {
-    const { wood, woodRough, woodNormal, grain, keys, paper, wall, wallNormal, deskAo } = textures;
-    for (const texture of [wood, keys, paper, wall]) texture.colorSpace = SRGBColorSpace;
-    for (const texture of [wood, woodRough, woodNormal, keys]) texture.anisotropy = 8;
-    // Координати V у моделі йдуть згори вниз.
-    for (const texture of [wood, woodRough, woodNormal, keys, deskAo]) texture.flipY = false;
-    tile(grain, 1);
-    tile(wall, 5, 3);
-    tile(wallNormal, 5, 3);
-  }, [textures]);
+  const { textures, upload } = useRoomTextures();
   const halo = useHalo();
 
   const nodes = useMemo(() => {
@@ -110,13 +84,24 @@ export function Room({ shadowSize, onReady }: { shadowSize: number; onReady: () 
     // Предмети нерухомі, тому карту тіней достатньо порахувати один раз.
     gl.shadowMap.autoUpdate = false;
     gl.shadowMap.needsUpdate = true;
-    onReady();
-    return () => glass.dispose();
-  }, [gl, glass, onReady]);
+    // Шейдери компілюються у фоні, щоб сторінка весь час відповідала на дії.
+    let mounted = true;
+    const prepare = async () => {
+      await upload();
+      if (mounted) await gl.compileAsync(scene, camera);
+      if (mounted) onReady();
+    };
+    void prepare();
+    return () => {
+      mounted = false;
+      glass.dispose();
+    };
+  }, [gl, scene, camera, glass, upload, onReady]);
 
   return (
     <>
       <color attach="background" args={['#0b0806']} />
+      <primitive attach="environment" object={textures.environment} />
       <fog attach="fog" args={['#0b0806', 15, 30]} />
 
       <mesh {...place('plastic')} castShadow receiveShadow>
@@ -183,12 +168,6 @@ export function Room({ shadowSize, onReady }: { shadowSize: number; onReady: () 
         <spriteMaterial map={halo} blending={AdditiveBlending} depthWrite={false} transparent opacity={0.8} toneMapped={false} />
       </sprite>
 
-      <Environment resolution={128} frames={1} environmentIntensity={0.75}>
-        <color attach="background" args={['#120c08']} />
-        <Lightformer form="rect" intensity={3.2} color="#ffc68a" position={[5, 5, 1]} scale={[4, 3, 1]} target={[0, 1, 0]} />
-        <Lightformer form="rect" intensity={1.1} color="#7f9dc4" position={[-7, 4, 5]} scale={[2.6, 4.4, 1]} target={[0, 1, 0]} />
-        <Lightformer form="rect" intensity={0.5} color="#caa07a" position={[0, 8, 6]} scale={[10, 3, 1]} target={[0, 0, 0]} />
-      </Environment>
     </>
   );
 }

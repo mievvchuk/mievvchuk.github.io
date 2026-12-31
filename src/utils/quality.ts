@@ -13,13 +13,15 @@ export function detectQuality(): Quality {
   return {
     dpr: Math.min(devicePixelRatio, weak ? 1 : phone ? 1.5 : 1.75),
     minDpr: 0.6,
-    shadowSize: weak || phone ? 1024 : 2048,
+    // Тіні рахуються один раз, тому велика карта майже нічого не коштує.
+    shadowSize: phone ? 1024 : 2048,
   };
 }
 
+/** Програмний рендер без відеокарти не рахуємо: кілька кадрів на секунду гірші за готове зображення. */
 export function hasWebGL(): boolean {
   try {
-    const context = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: false });
+    const context = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true });
     context?.getExtension('WEBGL_lose_context')?.loseContext();
     return Boolean(context);
   } catch {

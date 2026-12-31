@@ -17,6 +17,7 @@
     "check:content": "node scripts/check-content.ts",
     "assets:models": "node scripts/assets/build-room.mjs",
     "assets:textures": "node scripts/assets/build-textures.mjs",
+    "assets:environment": "node scripts/assets/build-environment.mjs",
     "assets:renders": "node scripts/assets/capture.mjs"
   },
   "dependencies": {
