@@ -27,8 +27,9 @@ export function useDeepLink() {
     addEventListener('hashchange', follow);
 
     const unsubscribe = useDesktop.subscribe((state, previous) => {
-      if (state.control !== 'manual' || state.activeId === previous.activeId) return;
-      const active = state.windows.find((win) => win.id === state.activeId);
+      const left = previous.control === 'manual' && state.control === 'tour';
+      if (!left && (state.control !== 'manual' || state.activeId === previous.activeId)) return;
+      const active = left ? undefined : state.windows.find((win) => win.id === state.activeId);
       const route = active && routeFor(active.app, active.param);
       history.replaceState(null, '', route ?? location.pathname + location.search);
     });

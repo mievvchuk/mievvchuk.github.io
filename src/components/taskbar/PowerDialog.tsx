@@ -16,6 +16,11 @@ export function PowerDialog({ onCancel }: { onCancel: () => void }) {
     useSystem.getState().setPhase('shutdown');
   };
 
+  const restart = () => {
+    history.replaceState(null, '', location.pathname + location.search);
+    location.reload();
+  };
+
   return (
     <dialog ref={dialog} className={styles.dialog} aria-labelledby="power-title" onClose={onCancel}>
       <header>
@@ -29,7 +34,7 @@ export function PowerDialog({ onCancel }: { onCancel: () => void }) {
           </span>
           Вимкнути
         </button>
-        <button type="button" onClick={() => location.reload()} className={styles.restart}>
+        <button type="button" onClick={restart} className={styles.restart}>
           <span>
             <RotateCcw size={24} aria-hidden />
           </span>
