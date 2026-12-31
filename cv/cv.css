@@ -1,0 +1,183 @@
+@import '../src/styles/fonts.css';
+
+:root {
+  --ink: #15181c;
+  --blue: #0a46b8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 64px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 17px/1.6 'XP UI', Tahoma, Verdana, 'DejaVu Sans', sans-serif;
+}
+
+a {
+  color: var(--blue);
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 3px solid #e8912e;
+  outline-offset: 2px;
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  display: flex;
+  gap: 4px 26px;
+  padding: 0 max(20px, calc(50vw - 360px));
+  overflow-x: auto;
+  background: linear-gradient(#0997ff, #0053ee 8%, #0050ee 40%, #0060f4 88%, #003dd7);
+  font-size: 15px;
+}
+
+nav a {
+  flex: none;
+  padding: 12px 0;
+  color: #fff;
+  text-decoration: none;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 52px 20px 90px;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(36px, 8vw, 56px);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+
+.cv-role {
+  margin-top: 8px;
+  font-size: 22px;
+}
+
+.cv-lead {
+  max-width: 62ch;
+  margin-top: 24px;
+  font-size: 19px;
+}
+
+section {
+  margin-top: 46px;
+}
+
+h2 {
+  margin-bottom: 14px;
+  padding-bottom: 5px;
+  border-bottom: 2px solid #e8912e;
+  font-size: 26px;
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  font-size: 19px;
+}
+
+article {
+  margin-top: 26px;
+  break-inside: avoid;
+}
+
+article p,
+article li {
+  max-width: 66ch;
+}
+
+article ul {
+  margin-block: 6px;
+  padding-left: 22px;
+}
+
+.cv-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  padding: 0;
+  list-style: none;
+}
+
+.cv-skills > div {
+  margin-bottom: 10px;
+}
+
+.cv-skills dt {
+  font-weight: 700;
+}
+
+.cv-tagline {
+  color: var(--blue);
+}
+
+.cv-meta,
+.cv-period {
+  color: #50565e;
+}
+
+.cv-meta {
+  font-size: 15px;
+}
+
+.cv-period {
+  margin-left: 12px;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media print {
+  body {
+    font-size: 10.5pt;
+  }
+
+  nav {
+    display: none;
+  }
+
+  main {
+    max-width: none;
+    padding: 0;
+  }
+
+  section {
+    margin-top: 18pt;
+  }
+
+  article {
+    margin-top: 10pt;
+  }
+}

@@ -1,0 +1,114 @@
+:root {
+  /* Палітра Luna */
+  --luna-blue: #0054e3;
+  --luna-face: #ece9d8;
+  --luna-line: #aca899;
+  --luna-field: #7f9db9;
+  --luna-select: #316ac5;
+  --luna-link: #0b3fae;
+  --luna-green: #3c873c;
+  --room: #0b0806;
+  --crt: #04070a;
+  --amber: #ffe27a;
+
+  --ui: 'XP UI', Tahoma, Verdana, 'DejaVu Sans', sans-serif;
+  --mono: 'Lucida Console', 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace;
+  --bios: 'VT323', 'Lucida Console', monospace;
+
+  --taskbar: 30px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
+}
+
+@media (max-width: 760px), (pointer: coarse) {
+  :root {
+    --taskbar: 44px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--room);
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font: 13px/1.5 var(--ui);
+  color: #111;
+  overflow-x: clip;
+  overscroll-behavior-y: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: default;
+}
+
+a {
+  color: var(--luna-link);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+:focus-visible {
+  outline: 2px solid #ff9d2e;
+  outline-offset: 1px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

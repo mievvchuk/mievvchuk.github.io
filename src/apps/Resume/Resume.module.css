@@ -1,0 +1,115 @@
+.viewer {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.toolbar {
+  display: flex;
+  flex: none;
+  gap: 4px;
+  padding: 3px 5px;
+  border-bottom: 1px solid var(--luna-line);
+}
+
+.toolbar a {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 30px;
+  padding: 2px 9px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  color: #000;
+  text-decoration: none;
+}
+
+.toolbar a:hover {
+  border-color: #c9c5ae;
+  background: linear-gradient(#fdfdfb, #edebe0);
+}
+
+.desk {
+  flex: 1;
+  min-height: 0;
+  padding: 20px;
+  overflow-y: auto;
+  background: #808080;
+}
+
+.paper {
+  max-width: 660px;
+  margin: 0 auto;
+  padding: 44px 52px 56px;
+  border: 1px solid #000;
+  background: #fff;
+  box-shadow: 3px 3px 0 #4a4a4a;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.name {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.role {
+  margin: 4px 0 18px;
+  font-size: 17px;
+}
+
+.paper h3 {
+  margin: 26px 0 8px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid #000;
+  font-size: 17px;
+}
+
+.paper h4 {
+  margin: 14px 0 0;
+  font-size: 14px;
+}
+
+.paper :is(ul) {
+  padding-left: 20px;
+}
+
+.paper dt {
+  font-weight: 700;
+}
+
+.paper dd {
+  margin-bottom: 6px;
+}
+
+.paper :global(.cv-inline) {
+  padding: 0;
+  list-style: none;
+}
+
+.paper :global(.cv-meta),
+.paper :global(.cv-period) {
+  color: #4c4c4c;
+}
+
+.paper :global(.cv-period) {
+  margin-left: 10px;
+  font-weight: 400;
+}
+
+@media (max-width: 760px) {
+  .desk {
+    padding: 8px;
+  }
+
+  .paper {
+    padding: 24px 18px 32px;
+    font-size: 15px;
+  }
+
+  .toolbar a {
+    min-height: 44px;
+  }
+}
