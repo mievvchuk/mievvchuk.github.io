@@ -1,0 +1,117 @@
+.client {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.toolbar {
+  display: flex;
+  flex: none;
+  gap: 4px;
+  padding: 5px 6px;
+  border-bottom: 1px solid var(--luna-line);
+  overflow-x: auto;
+}
+
+.toolbar :is(a, button) {
+  display: grid;
+  flex: none;
+  gap: 2px;
+  justify-items: center;
+  padding: 4px 12px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: none;
+  color: #000;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.toolbar :is(a, button):hover {
+  border-color: #c9c5ae;
+  background: linear-gradient(#fdfdfb, #edebe0);
+}
+
+.body {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 250px 1fr;
+  min-height: 0;
+}
+
+.book {
+  overflow-y: auto;
+  border-right: 3px solid var(--luna-face);
+  background: #fff;
+}
+
+.book h3 {
+  padding: 3px 10px;
+  background: linear-gradient(#8fb1ec, #5f86d6);
+  color: #fff;
+  font-size: 13px;
+}
+
+.book ul {
+  list-style: none;
+}
+
+.book a {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 52px;
+  padding: 7px 10px;
+  color: #000;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.book a:is(:hover, :focus-visible) {
+  background: var(--luna-select);
+  color: #fff;
+}
+
+.book b {
+  display: block;
+}
+
+.letter {
+  overflow-y: auto;
+  background: #fff;
+}
+
+.letter dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 10px;
+  padding: 10px 16px;
+  background: var(--luna-face);
+}
+
+.letter dt {
+  font-weight: 700;
+}
+
+.text {
+  display: grid;
+  gap: 14px;
+  max-width: 62ch;
+  padding: 20px 18px 28px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.status {
+  flex: none;
+  padding: 2px 9px;
+  border-top: 1px solid var(--luna-line);
+  font-size: 12px;
+}
+
+@media (max-width: 760px) {
+  .body {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+}

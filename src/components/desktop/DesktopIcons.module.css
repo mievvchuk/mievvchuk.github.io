@@ -1,0 +1,68 @@
+.layer {
+  position: absolute;
+  inset: 0;
+}
+
+.icons {
+  display: flex;
+  flex-flow: column wrap;
+  gap: 6px 4px;
+  align-content: flex-start;
+  width: max-content;
+  height: 100%;
+  padding: 14px 8px;
+  list-style: none;
+  pointer-events: none;
+}
+
+.icon {
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  width: 88px;
+  padding: 4px 2px;
+  border: 0;
+  background: none;
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.25;
+  text-shadow: 1px 1px 2px #000, 0 0 3px rgb(0 0 0 / 0.7);
+  pointer-events: auto;
+  animation: appear 0.18s both;
+}
+
+.icon span {
+  padding: 1px 4px 2px;
+}
+
+.icon[data-selected] span,
+.icon:focus-visible span {
+  background: var(--luna-select);
+  text-shadow: none;
+}
+
+.icon[data-selected] img {
+  filter: brightness(0.75) sepia(1) hue-rotate(180deg) saturate(2.4);
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .icons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px 4px;
+    width: 100%;
+    height: auto;
+    padding: calc(18px + var(--safe-top)) 8px 0;
+  }
+
+  .icon {
+    width: 100%;
+    font-size: 12.5px;
+  }
+}

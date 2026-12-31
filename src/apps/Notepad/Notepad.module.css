@@ -1,0 +1,49 @@
+.notepad {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.menu {
+  display: flex;
+  flex: none;
+  overflow-x: auto;
+}
+
+.menu button {
+  flex: none;
+  padding: 3px 9px;
+  border: 0;
+  background: none;
+}
+
+.menu button:hover {
+  background: var(--luna-select);
+  color: #fff;
+}
+
+.menu button[aria-pressed='true']::before {
+  content: '✓ ';
+}
+
+.notepad textarea {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--luna-field);
+  resize: none;
+  outline-offset: -2px;
+  background: #fff;
+  font: 14px/1.6 var(--mono);
+}
+
+@media (pointer: coarse) {
+  .menu button {
+    min-height: 44px;
+  }
+
+  .notepad textarea {
+    font-size: 16px;
+  }
+}

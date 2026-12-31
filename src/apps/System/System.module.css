@@ -1,0 +1,133 @@
+.actions {
+  display: flex;
+  flex: none;
+  gap: 7px;
+  justify-content: flex-end;
+  padding: 9px;
+}
+
+.bin,
+.display,
+.about {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.files {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  border-bottom: 1px solid var(--luna-line);
+  background: #fff;
+}
+
+.files table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.files th {
+  padding: 3px 10px;
+  border-right: 1px solid #d0cdbd;
+  background: linear-gradient(#fdfcf8, #ebeadb 85%, #d6d2c2);
+  font-weight: 400;
+  text-align: left;
+}
+
+.files td {
+  padding: 0 10px;
+}
+
+.files td:first-child {
+  padding: 0;
+}
+
+.files td button {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  min-height: 32px;
+  padding: 2px 10px;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.files td button:is(:hover, :focus-visible) {
+  background: var(--luna-select);
+  color: #fff;
+}
+
+.files > p {
+  padding: 26px;
+}
+
+.display {
+  gap: 12px;
+  padding: 16px 14px 0;
+  overflow-y: auto;
+}
+
+.monitor {
+  align-self: center;
+  width: 206px;
+  padding: 11px 11px 25px;
+  border: 1px solid #776f52;
+  border-radius: 9px 9px 5px 5px;
+  background: linear-gradient(135deg, #f7f4e8, #b9b193);
+}
+
+.monitor div {
+  height: 122px;
+  border: 1px solid #4a4636;
+}
+
+.display label {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  min-height: 34px;
+}
+
+.display label i {
+  width: 42px;
+  height: 27px;
+  border: 1px solid var(--luna-field);
+}
+
+.about header {
+  display: flex;
+  flex: none;
+  gap: 18px;
+  align-items: center;
+  padding: 16px 22px;
+  border-bottom: 3px solid #e8912e;
+  background: linear-gradient(100deg, #0a49c4, #2f7ee8);
+  color: #fff;
+}
+
+.about header b {
+  display: block;
+  font-size: 29px;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.aboutText {
+  display: grid;
+  flex: 1;
+  gap: 10px;
+  align-content: start;
+  min-height: 0;
+  padding: 16px 22px;
+  overflow-y: auto;
+}
+
+@media (pointer: coarse) {
+  .files td button,
+  .display label {
+    min-height: 44px;
+  }
+}

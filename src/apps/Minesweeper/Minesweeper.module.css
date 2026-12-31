@@ -1,0 +1,140 @@
+.game {
+  width: max-content;
+  min-width: 100%;
+  background: #c0c0c0;
+  user-select: none;
+}
+
+.menu {
+  display: flex;
+  background: var(--luna-face);
+}
+
+.menu button {
+  padding: 3px 9px;
+  border: 0;
+  background: none;
+}
+
+.menu button:is(:hover, [aria-pressed='true']) {
+  background: var(--luna-select);
+  color: #fff;
+}
+
+.frame {
+  padding: 8px;
+  border: 3px solid;
+  border-color: #fff #808080 #808080 #fff;
+}
+
+.panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  padding: 5px 7px;
+  border: 2px solid;
+  border-color: #808080 #fff #fff #808080;
+}
+
+.panel output {
+  padding: 0 5px;
+  background: #1c0000;
+  color: #ff3324;
+  font: 30px/28px var(--bios);
+  letter-spacing: 2px;
+}
+
+.panel button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 2px solid;
+  border-color: #fff #808080 #808080 #fff;
+  background: #ffd93b;
+}
+
+.panel button:active {
+  border-color: #808080 #fff #fff #808080;
+}
+
+.board {
+  --cell: 24px;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), var(--cell));
+  width: max-content;
+  margin: 0 auto;
+  border: 3px solid;
+  border-color: #808080 #fff #fff #808080;
+  touch-action: manipulation;
+}
+
+.board button {
+  display: grid;
+  place-items: center;
+  width: var(--cell);
+  height: var(--cell);
+  padding: 0;
+  border: 3px solid;
+  border-color: #fff #808080 #808080 #fff;
+  background: #c0c0c0;
+  font: 700 16px/1 var(--ui);
+  -webkit-touch-callout: none;
+}
+
+.board button[data-open] {
+  border: 1px solid #909090;
+  border-width: 1px 0 0 1px;
+}
+
+.board button[data-exploded] {
+  background: #ff2a1a;
+}
+
+.board button:focus-visible {
+  z-index: 1;
+  outline: 2px solid #000;
+  outline-offset: -4px;
+}
+
+.board [data-near='1'] {
+  color: #0000e0;
+}
+.board [data-near='2'] {
+  color: #006a00;
+}
+.board [data-near='3'] {
+  color: #c00000;
+}
+.board [data-near='4'] {
+  color: #000080;
+}
+.board [data-near='5'] {
+  color: #800000;
+}
+.board [data-near='6'] {
+  color: #005a5a;
+}
+.board [data-near='7'] {
+  color: #000;
+}
+.board [data-near='8'] {
+  color: #4a4a4a;
+}
+
+@media (pointer: coarse) {
+  .menu button {
+    min-height: 44px;
+  }
+
+  .board {
+    --cell: min(34px, calc((100vw - 48px) / var(--cols)));
+  }
+
+  .panel button {
+    width: 44px;
+    height: 44px;
+  }
+}

@@ -1,0 +1,107 @@
+.sheet {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 10px 9px 9px;
+}
+
+.tabs {
+  display: flex;
+  z-index: 1;
+  overflow-x: auto;
+  overflow-y: clip;
+  scrollbar-width: none;
+}
+
+.tabs button {
+  flex: none;
+  margin-bottom: -1px;
+  padding: 4px 10px 5px;
+  border: 1px solid #919b9c;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(#fff, #ecebe6 90%, #d8d5c9);
+  white-space: nowrap;
+}
+
+.tabs button + button {
+  border-left: 0;
+}
+
+.tabs button[aria-selected='true'] {
+  border-top: 3px solid #ffc73c;
+  border-bottom-color: #fcfcfe;
+  background: #fcfcfe;
+}
+
+.panel {
+  flex: 1;
+  min-height: 0;
+  padding: 16px 14px;
+  overflow-y: auto;
+  border: 1px solid #919b9c;
+  background: linear-gradient(#fcfcfe, #f4f3ee);
+}
+
+.summary {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.summary dt {
+  color: #55524a;
+}
+
+.summary dd {
+  margin: 0 0 8px 14px;
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(178px, 1fr));
+  gap: 12px 14px;
+  list-style: none;
+}
+
+.list li {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.list b,
+.list small {
+  display: block;
+}
+
+.list small {
+  color: #55524a;
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+
+.note {
+  margin-top: 12px;
+  color: #55524a;
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 9px;
+}
+
+@media (max-width: 760px) {
+  .tabs button {
+    min-height: 44px;
+  }
+
+  .list {
+    font-size: 15px;
+  }
+
+  .list small {
+    font-size: 13px;
+  }
+}

@@ -1,0 +1,280 @@
+.window {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  padding: 0 3px 3px;
+  border-radius: 8px 8px 0 0;
+  background: #7a96df;
+  box-shadow:
+    inset 1px 0 #6581cf,
+    inset -1px 0 #4a63ad,
+    inset 0 -1px #4a63ad,
+    2px 3px 9px rgb(0 0 0 / 0.38);
+  color: #000;
+  outline: none;
+  transform-origin: 50% 50%;
+}
+
+.window[data-active] {
+  background: #0831d9;
+  box-shadow:
+    inset 1px 0 #166aee,
+    inset 2px 0 #0855dd,
+    inset -1px 0 #00138c,
+    inset -2px 0 #001ea0,
+    inset 0 -1px #00138c,
+    inset 0 -2px #001ea0,
+    3px 5px 14px rgb(0 0 0 / 0.45);
+}
+
+.window[data-filled] {
+  inset: 0;
+  padding: 0;
+  border-radius: 0;
+}
+
+.window[data-centered] {
+  left: 50% !important;
+  top: 50% !important;
+  translate: -50% -50%;
+}
+
+.title {
+  display: flex;
+  flex: none;
+  gap: 6px;
+  align-items: center;
+  height: 30px;
+  margin: 0 -3px;
+  padding: 1px 5px 0 7px;
+  border-radius: 8px 8px 0 0;
+  background: linear-gradient(#9db4f0, #8199e2 9%, #7a93dd 45%, #7d97e2 88%, #93abec 94%, #7086cf);
+  color: #e6ecfb;
+  user-select: none;
+  touch-action: none;
+}
+
+.window[data-active] > .title {
+  background: linear-gradient(#0997ff, #0053ee 8%, #0050ee 40%, #0066ff 88%, #0066ff 93%, #005bff 95%, #003dd7 96%, #003dd7);
+  color: #fff;
+}
+
+.window[data-filled] > .title {
+  margin: 0;
+  border-radius: 0;
+}
+
+.title h2 {
+  flex: 1;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  text-shadow: 1px 1px #0f1089;
+  white-space: nowrap;
+}
+
+.window:not([data-active]) .title h2 {
+  text-shadow: none;
+}
+
+.controls {
+  display: flex;
+  gap: 2px;
+}
+
+.controls button {
+  position: relative;
+  width: 21px;
+  height: 21px;
+  padding: 0;
+  border: 1px solid #fff;
+  border-radius: 3px;
+  background: radial-gradient(circle at 90% 90%, #0054e9 0%, #2263d5 55%, #4479e4 70%, #a3bbec 90%, #fff 100%);
+}
+
+.controls button.close {
+  background: radial-gradient(circle at 90% 90%, #cc4600 0%, #dc6527 55%, #cd7546 70%, #ffccb2 90%, #fff 100%);
+}
+
+.controls button:hover:not(:disabled) {
+  filter: brightness(1.18);
+}
+
+.controls button:active:not(:disabled) {
+  filter: brightness(0.82);
+}
+
+.controls button:disabled {
+  opacity: 0.45;
+}
+
+.window:not([data-active]) .controls {
+  opacity: 0.72;
+}
+
+.controls button::before,
+.controls button::after {
+  content: '';
+  position: absolute;
+}
+
+.min::before {
+  left: 4px;
+  bottom: 4px;
+  width: 8px;
+  height: 3px;
+  background: #fff;
+}
+
+.max::before {
+  inset: 4px;
+  border: 1px solid #fff;
+  border-top-width: 3px;
+}
+
+.restore::before,
+.restore::after {
+  width: 9px;
+  height: 8px;
+  border: 1px solid #fff;
+  border-top-width: 2px;
+}
+
+.restore::before {
+  top: 3px;
+  right: 3px;
+}
+
+.restore::after {
+  bottom: 3px;
+  left: 3px;
+  background: #2263d5;
+}
+
+.close::before,
+.close::after {
+  top: 8px;
+  left: 3px;
+  width: 13px;
+  height: 2.5px;
+  background: #fff;
+  rotate: 45deg;
+}
+
+.close::after {
+  rotate: -45deg;
+}
+
+.body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--luna-face);
+}
+
+.loading {
+  padding: 18px;
+}
+
+.edge {
+  position: absolute;
+}
+
+.edge[data-edge='n'],
+.edge[data-edge='s'] {
+  left: 8px;
+  right: 8px;
+  height: 6px;
+  cursor: ns-resize;
+}
+
+.edge[data-edge='e'],
+.edge[data-edge='w'] {
+  top: 8px;
+  bottom: 8px;
+  width: 7px;
+  cursor: ew-resize;
+}
+
+.edge[data-edge='n'] {
+  top: -3px;
+}
+.edge[data-edge='s'] {
+  bottom: -3px;
+}
+.edge[data-edge='e'] {
+  right: -4px;
+}
+.edge[data-edge='w'] {
+  left: -4px;
+}
+
+.edge[data-edge='ne'],
+.edge[data-edge='nw'],
+.edge[data-edge='se'],
+.edge[data-edge='sw'] {
+  width: 14px;
+  height: 14px;
+}
+
+.edge[data-edge='ne'] {
+  top: -4px;
+  right: -4px;
+  cursor: nesw-resize;
+}
+.edge[data-edge='nw'] {
+  top: -4px;
+  left: -4px;
+  cursor: nwse-resize;
+}
+.edge[data-edge='se'] {
+  right: -4px;
+  bottom: -4px;
+  cursor: nwse-resize;
+}
+.edge[data-edge='sw'] {
+  bottom: -4px;
+  left: -4px;
+  cursor: nesw-resize;
+}
+
+@media (max-width: 760px), (pointer: coarse) {
+  .title {
+    height: 44px;
+    padding-inline: 10px 6px;
+  }
+
+  .title h2 {
+    font-size: 15px;
+  }
+
+  .controls {
+    gap: 6px;
+  }
+
+  .controls button {
+    width: 34px;
+    height: 34px;
+  }
+
+  .min::before {
+    left: 9px;
+    bottom: 9px;
+    width: 13px;
+  }
+
+  .close::before,
+  .close::after {
+    top: 15px;
+    left: 7px;
+    width: 18px;
+    height: 3px;
+  }
+
+  .max::before {
+    inset: 9px;
+  }
+}

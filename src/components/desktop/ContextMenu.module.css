@@ -1,0 +1,36 @@
+.menu {
+  position: fixed;
+  z-index: 1200;
+  display: grid;
+  min-width: 190px;
+  padding: 2px;
+  border: 1px solid var(--luna-line);
+  background: #fff;
+  box-shadow: 3px 3px 4px rgb(0 0 0 / 0.4);
+}
+
+.menu button {
+  padding: 4px 22px;
+  border: 0;
+  background: none;
+  text-align: left;
+  outline: none;
+}
+
+.menu button:is(:hover, :focus) {
+  background: var(--luna-select);
+  color: #fff;
+}
+
+.menu hr {
+  width: calc(100% - 8px);
+  margin: 3px 4px;
+  border: 0;
+  border-top: 1px solid var(--luna-line);
+}
+
+@media (pointer: coarse) {
+  .menu button {
+    min-height: 44px;
+  }
+}
