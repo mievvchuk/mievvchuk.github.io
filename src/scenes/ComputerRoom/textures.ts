@@ -1,5 +1,6 @@
 import { useLoader, useThree } from '@react-three/fiber';
 import { useEffect, useMemo } from 'react';
+import { pause } from './warmUp';
 import {
   CompressedCubeTexture,
   DataUtils,
@@ -71,7 +72,9 @@ function createEnvironment(atlas: ImageBitmap) {
   for (let top = 0, size = base; top < atlas.height; top += size, size /= 2) {
     faces.forEach((face, index) => {
       const { data } = context.getImageData(index * size, top, size, size);
-      face.mipmaps.push({ data: Uint16Array.from(data, (value, i) => (i % 4 === 3 ? opaque : decode[value]!)), width: size, height: size });
+      const half = new Uint16Array(data.length);
+      for (let i = 0; i < half.length; i++) half[i] = i % 4 === 3 ? opaque : decode[data[i]!]!;
+      face.mipmaps.push({ data: half, width: size, height: size });
     });
   }
   // Цей клас приймає готові рівні, навіть якщо дані не стиснуто.
@@ -112,7 +115,7 @@ export function useRoomTextures() {
     () => async () => {
       for (const texture of Object.values(textures)) {
         gl.initTexture(texture);
-        await new Promise((resolve) => setTimeout(resolve));
+        await pause();
       }
     },
     [gl, textures],

@@ -41,6 +41,8 @@ export default function RoomCanvas({ active }: { active: boolean }) {
     >
       {monitor && (
         <PerformanceMonitor
+          // Нижче 48 кадрів роздільність спадає, понад 57 зростає.
+          bounds={() => [48, 57]}
           flipflops={2}
           onDecline={() => setDpr((value) => Math.max(quality.minDpr, value - 0.35))}
           onIncline={() => setDpr((value) => Math.min(quality.dpr, value + 0.2))}

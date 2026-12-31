@@ -5,6 +5,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { CRTMonitor } from '@/scenes/CRTMonitor/CRTMonitor';
 import { useRoomTextures } from './textures';
+import { warmUp } from './warmUp';
 
 const LAMP_BULB = [3.83, 3.99, 1.14] as const;
 const PARTS = ['plastic', 'keys', 'metal', 'enamel', 'cable', 'paper', 'desk', 'bulb', 'glass'] as const;
@@ -81,14 +82,12 @@ export function Room({ shadowSize, onReady }: { shadowSize: number; onReady: () 
   }, []);
 
   useEffect(() => {
-    // Предмети нерухомі, тому карту тіней достатньо порахувати один раз.
     gl.shadowMap.autoUpdate = false;
-    gl.shadowMap.needsUpdate = true;
     // Шейдери компілюються у фоні, щоб сторінка весь час відповідала на дії.
     let mounted = true;
     const prepare = async () => {
       await upload();
-      if (mounted) await gl.compileAsync(scene, camera);
+      if (mounted) await warmUp(gl, scene, camera);
       if (mounted) onReady();
     };
     void prepare();
