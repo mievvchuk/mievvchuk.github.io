@@ -1,0 +1,15 @@
+.intro {
+  height: 480svh;
+}
+
+.introShort {
+  height: 90svh;
+}
+
+.desktop {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  visibility: hidden;
+  overflow: clip;
+}
